@@ -202,5 +202,11 @@
     "page": "article",
     "key": "comparison-time-for-next-decade",
     "title": "これからの10年に、残したい時間は何か"
+  },
+  {
+    "route": "profile/",
+    "page": "profile",
+    "key": "",
+    "title": "河合 圭｜創業者プロフィール"
   }
 ]

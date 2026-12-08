@@ -70,10 +70,13 @@ export function renderEditorialContent(article, { logoUrl, cover, guideBannerHTM
 
 // Search indexes each reusable body block, including opening and summary content.
 export function editorialSearchText(article) {
-  const text = [article.title, ...asList(article.introParagraphs)];
+  const text = [article.title, article.intro, ...asList(article.introParagraphs)];
   const sections = normalizedSections(article);
   const blocks = [...asList(article.openingBlocks)];
-  for (const section of sections) { text.push(section.title); blocks.push(...section.blocks); }
+  for (const section of sections) {
+    text.push(section.title, section.subheading, ...asList(section.paragraphs));
+    blocks.push(...section.blocks);
+  }
   for (const block of blocks) {
     if (!block || typeof block !== 'object') continue;
     switch (block.type) {
