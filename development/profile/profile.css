@@ -16,16 +16,17 @@ body[data-page="profile"] .site { max-width:none; background:#f8f6f1; }
 .profile-hero-scene>img { width:100%; height:100%; object-fit:cover; object-position:50% 52%; }
 .profile-hero-veil { position:absolute; inset:0; background:linear-gradient(90deg,rgba(15,13,10,.52),rgba(15,13,10,.15) 62%,rgba(15,13,10,.06)); }
 .profile-hero-copy { position:relative; color:#faf5e9; padding-block:32px; }
-.profile-title { margin:0 0 48px; font-weight:400; line-height:1.4; }
+.profile-title { margin:0; font-weight:400; line-height:1.4; }
 .profile-title>span[lang] { display:block; font:400 clamp(30px,3.1vw,48px)/1.3 Georgia,"Times New Roman",serif; letter-spacing:.06em; }
 .title-separator { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
 .profile-title-ja { display:block; margin-top:15px; font:400 17px/1.7 var(--profile-serif); letter-spacing:.12em; }
-#profile-content .profile-name { margin:0; font:400 52px/1.45 var(--profile-serif); letter-spacing:.16em; }
-#profile-content .profile-role { margin:16px 0 0; font:400 16px/1.8 var(--profile-serif); letter-spacing:.04em; }
+#profile-content .profile-name { margin:0; font:400 28px/1.45 var(--profile-serif); letter-spacing:.16em; }
+#profile-content .profile-role { margin:8px 0 0; font:400 13px/1.8 var(--profile-serif); letter-spacing:.04em; }
 .profile-intro { display:grid; grid-template-columns:minmax(0,280px) minmax(0,1fr); gap:64px; align-items:center; padding-block:72px; scroll-margin-top:var(--fixed-header-height); }
 .profile-intro-portrait { margin:0; }
 .profile-intro-portrait img { display:block; width:100%; height:auto; }
-#profile-content .profile-intro p { margin:0; font:400 20px/2.15 var(--profile-serif); letter-spacing:.035em; }
+.profile-intro-portrait figcaption { margin-top:22px; text-align:center; }
+#profile-content .profile-intro>p { margin:0; font:400 20px/2.15 var(--profile-serif); letter-spacing:.035em; }
 .profile-chapter { scroll-margin-top:var(--fixed-header-height); }
 .chapter-band { height:var(--chapter-height); width:100%; display:flex; align-items:center; color:#fffaf0; background-color:#28231c; background-size:cover; background-repeat:no-repeat; background-position:center; background-attachment:scroll,fixed; }
 .chapter-band--career { background-image:linear-gradient(90deg,#17130fe0,#17130f66),url("assets/career-bg.jpg"); }
@@ -58,16 +59,16 @@ body[data-page="profile"] .site { max-width:none; background:#f8f6f1; }
 }
 @media (max-width:767px) {
   #profile-content { --profile-left:20px; --profile-width:calc(100vw - 40px); --chapter-height:260px; }
-  .profile-title { margin-bottom:34px; }
+  .profile-title { margin-bottom:0; }
   .profile-title>span[lang] { font-size:32px; }
   .profile-title-ja { font-size:14px; margin-top:10px; }
-  #profile-content .profile-name { font-size:38px; }
-  #profile-content .profile-role { font-size:14px; margin-top:12px; }
+  #profile-content .profile-name { font-size:26px; }
+  #profile-content .profile-role { font-size:12px; margin-top:8px; }
   .profile-hero-scene>img { object-position:61% center; }
   .profile-hero-veil { background:linear-gradient(90deg,#100c09b8,#100c0940); }
   .profile-intro { grid-template-columns:minmax(0,1fr); gap:28px; padding-block:44px 48px; }
   .profile-intro-portrait { width:min(100%,240px); justify-self:center; }
-  #profile-content .profile-intro p { font-size:17px; line-height:2.05; }
+  #profile-content .profile-intro>p { font-size:17px; line-height:2.05; }
   #profile-content .chapter-english { font-size:34px; margin-bottom:18px; }
   #profile-content .chapter-title h2 { font-size:23px; line-height:1.7; letter-spacing:.03em; }
   .chapter-band { background-attachment:scroll; }
