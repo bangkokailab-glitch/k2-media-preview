@@ -67,7 +67,7 @@ body[data-page="profile"] .site { max-width:none; background:#f8f6f1; }
   body[data-page="profile"] .header .nav#main-nav { grid-template-columns:repeat(3,minmax(0,1fr)); }
 }
 @media (min-width:768px) {
-  body[data-page="profile"] .site-footer .footer-major { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  body[data-page="profile"] .site-footer .footer-major { grid-template-columns:repeat(3,minmax(0,1fr)); }
 }
 @media (min-width:1401px) and (max-width:1499px) {
   #profile-content { --profile-left:10vw; --profile-width:calc(80vw - 13px); }
