@@ -1,8 +1,14 @@
 import {initArticleDiscovery} from './article-discovery.js?v=20261105-window';
 import {initBackgroundVideo} from './background-video.js?v=20261105-feedback';
-// Client review is display-only. Keep markup/layout and text selection intact.
+// Keep the article preview inert except for the published author profile.
 export function initPreviewMode(root) {
   root.querySelectorAll('a').forEach(link => {
+    if (link.hasAttribute('data-profile-link') && link.getAttribute('href') === '/k2-media-preview/development/profile/') {
+      for (const attribute of ['data-preview-inert', 'aria-disabled', 'tabindex', 'draggable', 'data-pending']) {
+        link.removeAttribute(attribute);
+      }
+      return;
+    }
     for (const attribute of ['href', 'target', 'download', 'ping', 'data-pending']) {
       link.removeAttribute(attribute);
     }
