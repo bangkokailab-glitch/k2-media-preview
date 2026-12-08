@@ -27,11 +27,12 @@ body[data-page="profile"] .site { max-width:none; background:#f8f6f1; }
 .profile-title-ja { display:block; margin-top:15px; font:400 var(--profile-heading-size)/var(--profile-heading-leading) var(--profile-serif); letter-spacing:var(--profile-heading-spacing); }
 #profile-content .profile-name { margin:0; font:400 28px/1.45 var(--profile-serif); letter-spacing:.16em; }
 #profile-content .profile-role { margin:8px 0 0; font:400 13px/1.8 var(--profile-serif); letter-spacing:.04em; }
-.profile-intro { display:grid; grid-template-columns:minmax(0,280px) minmax(0,1fr); gap:64px; align-items:center; padding-block:72px; scroll-margin-top:var(--fixed-header-height); }
-.profile-intro-portrait { margin:0; }
-.profile-intro-portrait img { display:block; width:100%; height:auto; }
-.profile-intro-portrait figcaption { margin-top:22px; text-align:center; }
-#profile-content .profile-intro>p { margin:0; font:400 20px/2.15 var(--profile-serif); letter-spacing:.035em; }
+/* Share the photo row so the introduction aligns with the image, excluding its caption. */
+.profile-intro { display:grid; grid-template-columns:minmax(0,280px) minmax(0,1fr); column-gap:64px; row-gap:22px; align-items:center; padding-block:72px; scroll-margin-top:var(--fixed-header-height); }
+.profile-intro-portrait { display:grid; grid-template-rows:subgrid; grid-column:1; grid-row:1 / span 2; margin:0; }
+.profile-intro-portrait img { display:block; width:100%; height:auto; align-self:center; }
+.profile-intro-portrait figcaption { margin:0; text-align:center; }
+#profile-content .profile-intro>p { grid-column:2; grid-row:1; align-self:center; margin:0; font:400 20px/2.15 var(--profile-serif); letter-spacing:.035em; }
 .profile-chapter { scroll-margin-top:var(--fixed-header-height); }
 .chapter-band { height:var(--chapter-height); width:100%; display:flex; align-items:center; color:#fffaf0; background-color:#28231c; background-size:cover; background-repeat:no-repeat; background-position:center; background-attachment:scroll,fixed; }
 .chapter-title { text-align:center; }
@@ -53,17 +54,17 @@ body[data-page="profile"] .site { max-width:none; background:#f8f6f1; }
 .profile-story--photo-right .profile-story-copy { grid-column:1; grid-row:1; }
 .profile-photo { margin:0; width:100%; }
 .profile-photo img { display:block; width:100%; height:auto; aspect-ratio:4 / 3; object-fit:cover; }
-.profile-story--photo-right .profile-photo img { object-position:right center; }
+.profile-photo img[src="assets/animals-garden.jpg"] { object-position:right center; }
 .message-layout { display:grid; grid-template-columns:minmax(0,480px) minmax(0,1fr); gap:56px; align-items:start; }
 .founder-portrait { position:sticky; top:calc(var(--fixed-header-height) + 32px); margin:0; }
 .founder-portrait img { display:block; width:100%; height:auto; }
 .profile-chapter:last-of-type .profile-prose { padding-bottom:96px; }
-/* This profile leads to the guide, with the login still at the shared right edge. */
+/* Keep the shared Media / Guide / Family Office navigation aligned with login. */
 @media (min-width:1101px) {
-  body[data-page="profile"] .header .nav#main-nav { grid-template-columns:repeat(2,minmax(0,1fr)) 190px; }
+  body[data-page="profile"] .header .nav#main-nav { grid-template-columns:repeat(3,minmax(0,1fr)) 190px; }
 }
 @media (min-width:768px) and (max-width:1100px) {
-  body[data-page="profile"] .header .nav#main-nav { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  body[data-page="profile"] .header .nav#main-nav { grid-template-columns:repeat(3,minmax(0,1fr)); }
 }
 @media (min-width:768px) {
   body[data-page="profile"] .site-footer .footer-major { grid-template-columns:repeat(2,minmax(0,1fr)); }
@@ -73,7 +74,7 @@ body[data-page="profile"] .site { max-width:none; background:#f8f6f1; }
 }
 @media (max-width:1100px) {
   #profile-content { --profile-left:24px; --profile-width:calc(100vw - 48px); --profile-heading-size:32px; }
-  .profile-intro { gap:40px; }
+  .profile-intro { column-gap:40px; }
   .message-layout { grid-template-columns:minmax(0,42%) minmax(0,1fr); gap:40px; }
 }
 @media (max-width:900px) {
@@ -92,8 +93,9 @@ body[data-page="profile"] .site { max-width:none; background:#f8f6f1; }
   .profile-hero-scene>img { object-position:61% center; }
   .profile-hero-veil { background:linear-gradient(90deg,#100c09b8,#100c0940); }
   .profile-intro { grid-template-columns:minmax(0,1fr); gap:28px; padding-block:44px 48px; }
-  .profile-intro-portrait { width:min(100%,240px); justify-self:center; }
-  #profile-content .profile-intro>p { font-size:17px; line-height:2.05; }
+  .profile-intro-portrait { display:block; grid-column:auto; grid-row:auto; width:min(100%,240px); justify-self:center; }
+  .profile-intro-portrait figcaption { margin-top:22px; }
+  #profile-content .profile-intro>p { grid-column:auto; grid-row:auto; font-size:17px; line-height:2.05; }
   #profile-content .chapter-english { margin-bottom:18px; }
   .chapter-band { background-attachment:scroll; }
   .profile-prose { padding-block:44px 48px; }
