@@ -1,0 +1,117 @@
+/* Profile-only presentation; shared media masthead and footer remain authoritative. */
+body[data-page="profile"] { background:#f8f6f1; }
+body[data-page="profile"] .site { max-width:none; background:#f8f6f1; }
+#profile-content {
+  --profile-left:max(24px,calc((100vw - 1200px) / 2));
+  --profile-width:min(1187px,calc(100vw - 48px));
+  --chapter-height:320px;
+  --profile-heading-size:clamp(28px,2.55vw,40px);
+  --profile-heading-leading:1.8;
+  --profile-heading-spacing:.045em;
+  --profile-serif:"Hiragino Mincho ProN","Yu Mincho",YuMincho,serif;
+  color:#2c2925;
+}
+.profile-align { width:var(--profile-width); margin-left:var(--profile-left); margin-right:0; }
+.profile-skip { position:fixed; top:8px; left:16px; z-index:100; padding:12px 18px; background:#fff; color:#2c2925; transform:translateY(-160%); }
+.profile-skip:focus { transform:translateY(0); }
+.profile-hero { position:relative; height:clamp(415px,calc(100svh - 305px),565px); display:flex; align-items:center; }
+.profile-hero-scene { position:absolute; inset:0; width:min(100%,1440px); margin-inline:auto; overflow:hidden; clip-path:inset(0); background:#211b16; }
+.profile-hero-scene>img { position:fixed; inset:0; width:100%; height:100vh; height:100svh; object-fit:cover; object-position:50% 52%; }
+.profile-hero-veil { position:absolute; inset:0; background:linear-gradient(90deg,rgba(15,13,10,.52),rgba(15,13,10,.15) 62%,rgba(15,13,10,.06)); }
+.profile-hero-copy { position:relative; color:#faf5e9; padding-block:32px; text-align:center; }
+/* Show only the first 250 x 220 units of the approved 1330 x 235 logo. */
+.profile-heading-icon { --heading-icon-width:64px; display:block; width:var(--heading-icon-width); height:calc(var(--heading-icon-width) * .88); margin:0 auto 16px; background:url("assets/media/k2-lp-logo.svg") left top / calc(var(--heading-icon-width) * 5.32) auto no-repeat; }
+.profile-title { margin:0; font-weight:400; line-height:1.4; }
+.profile-title>span[lang] { display:block; font:400 calc(var(--profile-heading-size) * .8)/1.3 Georgia,"Times New Roman",serif; letter-spacing:.06em; }
+.title-separator { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+.profile-title-ja { display:block; margin-top:15px; font:400 var(--profile-heading-size)/var(--profile-heading-leading) var(--profile-serif); letter-spacing:var(--profile-heading-spacing); }
+#profile-content .profile-name { margin:0; font:400 28px/1.45 var(--profile-serif); letter-spacing:.16em; }
+#profile-content .profile-role { margin:8px 0 0; font:400 13px/1.8 var(--profile-serif); letter-spacing:.04em; }
+/* Share the photo row so the introduction aligns with the image, excluding its caption. */
+.profile-intro { display:grid; grid-template-columns:minmax(0,280px) minmax(0,1fr); column-gap:64px; row-gap:22px; align-items:center; padding-block:72px; scroll-margin-top:var(--fixed-header-height); }
+.profile-intro-portrait { display:grid; grid-template-rows:subgrid; grid-column:1; grid-row:1 / span 2; margin:0; }
+.profile-intro-portrait img { display:block; width:100%; height:auto; align-self:center; }
+.profile-intro-portrait figcaption { margin:0; text-align:center; }
+#profile-content .profile-intro>p { grid-column:2; grid-row:1; align-self:center; margin:0; font:400 20px/2.15 var(--profile-serif); letter-spacing:.035em; }
+.profile-chapter { scroll-margin-top:var(--fixed-header-height); }
+.chapter-band { height:var(--chapter-height); width:100%; display:flex; align-items:center; color:#fffaf0; background-color:#28231c; background-size:cover; background-repeat:no-repeat; background-position:center; background-attachment:scroll,fixed; }
+.chapter-title { text-align:center; }
+.chapter-band--career { background-image:linear-gradient(90deg,#17130fe0,#17130f66),url("assets/career-bg.jpg"); }
+.chapter-band--world { background-image:linear-gradient(90deg,#17130fc9,#17130f66),url("assets/world-bg.jpg"); }
+.chapter-band--discipline { background-image:linear-gradient(90deg,#17130fd9,#17130f66),url("assets/discipline-bg.jpg"); }
+.chapter-band--tea { background-image:linear-gradient(90deg,#17130fcc,#17130f55),url("assets/tea-bg.jpg"); }
+.chapter-band--experience { background-image:linear-gradient(90deg,#17130fcc,#17130f55),url("assets/experience-bg.jpg"); }
+.chapter-band--outlook { background-image:linear-gradient(90deg,#17130fd9,#17130f66),url("assets/outlook-bg.jpg"); }
+#profile-content .chapter-english { margin:0 0 20px; font:400 calc(var(--profile-heading-size) * .8)/1.2 Georgia,"Times New Roman",serif; letter-spacing:.12em; color:#d2bd96; }
+#profile-content .chapter-title h2 { margin:0; font:400 var(--profile-heading-size)/var(--profile-heading-leading) var(--profile-serif); letter-spacing:var(--profile-heading-spacing); text-wrap:balance; }
+.profile-prose { padding-block:72px 80px; }
+#profile-content .profile-prose p { margin:0 0 25px; font:400 18px/2.15 var(--profile-serif); letter-spacing:.035em; overflow-wrap:anywhere; }
+#profile-content .profile-prose p:last-child { margin-bottom:0; }
+/* Existing editorial photos alternate beside their related original paragraphs. */
+.profile-story { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:32px; align-items:start; margin-block:32px; }
+.profile-story:first-child { margin-top:0; }
+.profile-story--photo-right .profile-photo { grid-column:2; grid-row:1; }
+.profile-story--photo-right .profile-story-copy { grid-column:1; grid-row:1; }
+.profile-photo { margin:0; width:100%; }
+.profile-photo img { display:block; width:100%; height:auto; aspect-ratio:4 / 3; object-fit:cover; }
+.profile-photo img[src="assets/animals-garden.jpg"] { object-position:right center; }
+.message-layout { display:grid; grid-template-columns:minmax(0,480px) minmax(0,1fr); gap:56px; align-items:start; }
+.founder-portrait { position:sticky; top:calc(var(--fixed-header-height) + 32px); margin:0; }
+.founder-portrait img { display:block; width:100%; height:auto; }
+.profile-chapter:last-of-type .profile-prose { padding-bottom:96px; }
+/* Keep the shared Media / Guide / Family Office navigation aligned with login. */
+@media (min-width:1101px) {
+  body[data-page="profile"] .header .nav#main-nav { grid-template-columns:repeat(3,minmax(0,1fr)) 190px; }
+}
+@media (min-width:768px) and (max-width:1100px) {
+  body[data-page="profile"] .header .nav#main-nav { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
+@media (min-width:768px) {
+  body[data-page="profile"] .site-footer .footer-major { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
+@media (min-width:1401px) and (max-width:1499px) {
+  #profile-content { --profile-left:10vw; --profile-width:calc(80vw - 13px); }
+}
+@media (max-width:1100px) {
+  #profile-content { --profile-left:24px; --profile-width:calc(100vw - 48px); --profile-heading-size:32px; }
+  .profile-intro { column-gap:40px; }
+  .message-layout { grid-template-columns:minmax(0,42%) minmax(0,1fr); gap:40px; }
+}
+@media (max-width:900px) {
+  #profile-content { --profile-heading-size:29px; }
+}
+@media (min-width:621px) and (max-width:900px) {
+  .profile-hero { height:clamp(365px,calc(100svh - 360px),480px); }
+}
+@media (max-width:767px) {
+  #profile-content { --profile-left:20px; --profile-width:calc(100vw - 40px); --chapter-height:260px; }
+  .profile-heading-icon { --heading-icon-width:50px; margin-bottom:14px; }
+  .profile-title { margin-bottom:0; }
+  .profile-title-ja { margin-top:10px; }
+  #profile-content .profile-name { font-size:26px; }
+  #profile-content .profile-role { font-size:12px; margin-top:8px; }
+  .profile-hero-scene>img { object-position:61% center; }
+  .profile-hero-veil { background:linear-gradient(90deg,#100c09b8,#100c0940); }
+  .profile-intro { grid-template-columns:minmax(0,1fr); gap:28px; padding-block:44px 48px; }
+  .profile-intro-portrait { display:block; grid-column:auto; grid-row:auto; width:min(100%,240px); justify-self:center; }
+  .profile-intro-portrait figcaption { margin-top:22px; }
+  #profile-content .profile-intro>p { grid-column:auto; grid-row:auto; font-size:17px; line-height:2.05; }
+  #profile-content .chapter-english { margin-bottom:18px; }
+  .chapter-band { background-attachment:scroll; }
+  .profile-prose { padding-block:44px 48px; }
+  #profile-content .profile-prose p { font-size:16px; line-height:2.05; letter-spacing:.02em; margin-bottom:22px; }
+  .profile-story { display:flex; flex-direction:column; gap:24px; margin-block:32px; }
+  .profile-story:first-child { margin-top:0; }
+  .profile-story-copy { width:100%; }
+  .profile-photo img { aspect-ratio:1.5; }
+  .message-layout { display:block; }
+  .founder-portrait { position:static; width:min(100%,480px); margin:0 0 32px; }
+}
+@media (max-width:600px) {
+  #profile-content { --profile-heading-size:clamp(20px,5.5vw,27px); --profile-heading-leading:1.9; --profile-heading-spacing:.005em; }
+}
+@media (max-width:620px) { .profile-hero { height:360px; } }
+@media (prefers-reduced-motion:reduce) {
+  .chapter-band { background-attachment:scroll; }
+  .profile-hero-scene>img { position:absolute; height:100%; }
+}

@@ -1,0 +1,48 @@
+/* 2026-12-09: one centered content frame across the media and founder profile. */
+body[data-page] {
+  --media-content-width:1000px;
+  --media-side-space:24px;
+}
+body[data-page] .site .wrap,
+body[data-page] .site .basic-page,
+body[data-page] .header .header-inner {
+  width:calc(100% - var(--media-side-space) * 2);
+  max-width:var(--media-content-width);
+  margin-inline:auto;
+}
+/* The login control itself ends at the shared right edge. */
+@media (min-width:1101px) {
+  body[data-page] .header .header-inner { gap:24px; }
+  body[data-page] .header .nav {
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr)) 190px;
+    gap:16px;
+    width:auto;
+    min-width:0;
+    flex:1 1 0;
+  }
+  body[data-page] .header .nav .future-login { width:190px; justify-self:end; }
+}
+/* Preserve the approved article reading measure inside the 1000px outer frame. */
+@media (min-width:1051px) {
+  body[data-page="article"] .site .article-layout {
+    grid-template-columns:minmax(0,620px) 270px;
+    column-gap:110px;
+    justify-content:space-between;
+  }
+}
+@media (max-width:1050px) {
+  body[data-page="article"] .article-layout>.entry,
+  body[data-page="article"] .article-layout>.article-after {
+    max-width:620px;
+    margin-inline:auto;
+  }
+}
+body[data-page="profile"] #profile-content {
+  --profile-left:max(var(--media-side-space),calc((100vw - var(--media-content-width)) / 2));
+  --profile-width:min(var(--media-content-width),calc(100vw - var(--media-side-space) * 2));
+}
+body[data-page] .site-footer .footer-bottom nav { flex-wrap:wrap; }
+@media (max-width:767px) {
+  body[data-page] { --media-side-space:20px; }
+}
