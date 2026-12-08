@@ -5,7 +5,6 @@ body[data-page="profile"] .site { max-width:none; background:#f8f6f1; }
   --profile-left:max(24px,calc((100vw - 1200px) / 2));
   --profile-width:min(1187px,calc(100vw - 48px));
   --chapter-height:320px;
-  --profile-hero-height:600px;
   --profile-heading-size:clamp(28px,2.55vw,40px);
   --profile-heading-leading:1.8;
   --profile-heading-spacing:.045em;
@@ -15,7 +14,7 @@ body[data-page="profile"] .site { max-width:none; background:#f8f6f1; }
 .profile-align { width:var(--profile-width); margin-left:var(--profile-left); margin-right:0; }
 .profile-skip { position:fixed; top:8px; left:16px; z-index:100; padding:12px 18px; background:#fff; color:#2c2925; transform:translateY(-160%); }
 .profile-skip:focus { transform:translateY(0); }
-.profile-hero { position:relative; height:var(--profile-hero-height); display:flex; align-items:center; }
+.profile-hero { position:relative; height:clamp(415px,calc(100svh - 305px),565px); display:flex; align-items:center; }
 .profile-hero-scene { position:absolute; inset:0; width:min(100%,1440px); margin-inline:auto; overflow:hidden; clip-path:inset(0); background:#211b16; }
 .profile-hero-scene>img { position:fixed; inset:0; width:100%; height:100vh; height:100svh; object-fit:cover; object-position:50% 52%; }
 .profile-hero-veil { position:absolute; inset:0; background:linear-gradient(90deg,rgba(15,13,10,.52),rgba(15,13,10,.15) 62%,rgba(15,13,10,.06)); }
@@ -62,7 +61,10 @@ body[data-page="profile"] .site { max-width:none; background:#f8f6f1; }
   .message-layout { grid-template-columns:minmax(0,30%) minmax(0,1fr); gap:40px; }
 }
 @media (max-width:900px) {
-  #profile-content { --profile-hero-height:520px; --profile-heading-size:29px; }
+  #profile-content { --profile-heading-size:29px; }
+}
+@media (min-width:621px) and (max-width:900px) {
+  .profile-hero { height:clamp(365px,calc(100svh - 360px),480px); }
 }
 @media (max-width:767px) {
   #profile-content { --profile-left:20px; --profile-width:calc(100vw - 40px); --chapter-height:260px; }
@@ -86,8 +88,9 @@ body[data-page="profile"] .site { max-width:none; background:#f8f6f1; }
   .founder-portrait { position:static; width:min(100%,378px); margin:0 0 32px; }
 }
 @media (max-width:600px) {
-  #profile-content { --profile-hero-height:490px; --profile-heading-size:clamp(20px,5.5vw,27px); --profile-heading-leading:1.9; --profile-heading-spacing:.005em; }
+  #profile-content { --profile-heading-size:clamp(20px,5.5vw,27px); --profile-heading-leading:1.9; --profile-heading-spacing:.005em; }
 }
+@media (max-width:620px) { .profile-hero { height:360px; } }
 @media (prefers-reduced-motion:reduce) {
   .chapter-band { background-attachment:scroll; }
   .profile-hero-scene>img { position:absolute; height:100%; }
