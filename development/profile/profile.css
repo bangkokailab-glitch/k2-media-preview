@@ -48,17 +48,27 @@ body[data-page="profile"] .site { max-width:none; background:#f8f6f1; }
 #profile-content .profile-prose p:last-child { margin-bottom:0; }
 .profile-photo { margin:48px 0; width:100%; }
 .profile-photo img { width:100%; height:auto; aspect-ratio:2.15; object-fit:cover; }
-.message-layout { display:grid; grid-template-columns:minmax(0,378px) minmax(0,1fr); gap:64px; align-items:start; }
+.message-layout { display:grid; grid-template-columns:minmax(0,480px) minmax(0,1fr); gap:56px; align-items:start; }
 .founder-portrait { position:sticky; top:calc(var(--fixed-header-height) + 32px); margin:0; }
 .founder-portrait img { display:block; width:100%; height:auto; }
 .profile-chapter:last-of-type .profile-prose { padding-bottom:96px; }
+/* This profile leads to the guide, with the login still at the shared right edge. */
+@media (min-width:1101px) {
+  body[data-page="profile"] .header .nav#main-nav { grid-template-columns:repeat(2,minmax(0,1fr)) 190px; }
+}
+@media (min-width:768px) and (max-width:1100px) {
+  body[data-page="profile"] .header .nav#main-nav { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (min-width:768px) {
+  body[data-page="profile"] .site-footer .footer-major { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
 @media (min-width:1401px) and (max-width:1499px) {
   #profile-content { --profile-left:10vw; --profile-width:calc(80vw - 13px); }
 }
 @media (max-width:1100px) {
   #profile-content { --profile-left:24px; --profile-width:calc(100vw - 48px); --profile-heading-size:32px; }
   .profile-intro { gap:40px; }
-  .message-layout { grid-template-columns:minmax(0,30%) minmax(0,1fr); gap:40px; }
+  .message-layout { grid-template-columns:minmax(0,42%) minmax(0,1fr); gap:40px; }
 }
 @media (max-width:900px) {
   #profile-content { --profile-heading-size:29px; }
@@ -85,7 +95,7 @@ body[data-page="profile"] .site { max-width:none; background:#f8f6f1; }
   .profile-photo { margin-block:32px; }
   .profile-photo img { aspect-ratio:1.5; }
   .message-layout { display:block; }
-  .founder-portrait { position:static; width:min(100%,378px); margin:0 0 32px; }
+  .founder-portrait { position:static; width:min(100%,480px); margin:0 0 32px; }
 }
 @media (max-width:600px) {
   #profile-content { --profile-heading-size:clamp(20px,5.5vw,27px); --profile-heading-leading:1.9; --profile-heading-spacing:.005em; }
