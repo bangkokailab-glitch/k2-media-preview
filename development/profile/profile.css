@@ -46,8 +46,14 @@ body[data-page="profile"] .site { max-width:none; background:#f8f6f1; }
 .profile-prose { padding-block:72px 80px; }
 #profile-content .profile-prose p { margin:0 0 25px; font:400 18px/2.15 var(--profile-serif); letter-spacing:.035em; overflow-wrap:anywhere; }
 #profile-content .profile-prose p:last-child { margin-bottom:0; }
-.profile-photo { margin:48px 0; width:100%; }
-.profile-photo img { width:100%; height:auto; aspect-ratio:2.15; object-fit:cover; }
+/* Existing editorial photos alternate beside their related original paragraphs. */
+.profile-story { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:32px; align-items:start; margin-block:32px; }
+.profile-story:first-child { margin-top:0; }
+.profile-story--photo-right .profile-photo { grid-column:2; grid-row:1; }
+.profile-story--photo-right .profile-story-copy { grid-column:1; grid-row:1; }
+.profile-photo { margin:0; width:100%; }
+.profile-photo img { display:block; width:100%; height:auto; aspect-ratio:4 / 3; object-fit:cover; }
+.profile-story--photo-right .profile-photo img { object-position:right center; }
 .message-layout { display:grid; grid-template-columns:minmax(0,480px) minmax(0,1fr); gap:56px; align-items:start; }
 .founder-portrait { position:sticky; top:calc(var(--fixed-header-height) + 32px); margin:0; }
 .founder-portrait img { display:block; width:100%; height:auto; }
@@ -92,7 +98,9 @@ body[data-page="profile"] .site { max-width:none; background:#f8f6f1; }
   .chapter-band { background-attachment:scroll; }
   .profile-prose { padding-block:44px 48px; }
   #profile-content .profile-prose p { font-size:16px; line-height:2.05; letter-spacing:.02em; margin-bottom:22px; }
-  .profile-photo { margin-block:32px; }
+  .profile-story { display:flex; flex-direction:column; gap:24px; margin-block:32px; }
+  .profile-story:first-child { margin-top:0; }
+  .profile-story-copy { width:100%; }
   .profile-photo img { aspect-ratio:1.5; }
   .message-layout { display:block; }
   .founder-portrait { position:static; width:min(100%,480px); margin:0 0 32px; }
