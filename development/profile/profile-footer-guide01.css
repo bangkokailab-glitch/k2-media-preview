@@ -1,4 +1,4 @@
-/* Guide 1 closing-photo treatment, scoped to the Ikeda rewrite profile. */
+/* Guide 1 closing-photo geometry, scoped to the profile footer visual. */
 body[data-page="profile"] #profile-content .guide-banner {
   max-width:1440px;
   margin-inline:auto;
@@ -8,30 +8,9 @@ body[data-page="profile"] #profile-content .guide-banner {
   justify-content:center;
   text-align:center;
   background:none;
-  scroll-margin-top:var(--fixed-header-height);
-}
-/* Keep Guide 1's top anchor; only the bottom space absorbs the fixed header. */
-@media (min-width:901px) and (min-height:600px) {
-  body[data-page="profile"] #profile-content .guide-banner {
-    flex-direction:column;
-    min-height:calc(100px + var(--guide-content-height, 458px));
-    max-height:calc(100svh - var(--fixed-header-height));
-    padding-block:0;
-  }
-  body[data-page="profile"] #profile-content .guide-banner::before,
-  body[data-page="profile"] #profile-content .guide-banner::after {
-    content:"";
-    min-height:0;
-  }
-  body[data-page="profile"] #profile-content .guide-banner::before {
-    flex:0 0 100px;
-  }
-  body[data-page="profile"] #profile-content .guide-banner::after {
-    flex:0 1 100px;
-  }
-  body[data-page="profile"] #profile-content .guide-content {
-    flex:none;
-  }
+  scroll-margin-top:0;
+  /* This closing visual passes over the fixed navigation, like Guide 1. */
+  z-index:41;
 }
 body[data-page="profile"] #profile-content .guide-content {
   width:min(1000px,100%);
@@ -49,6 +28,10 @@ body[data-page="profile"] #profile-content .guide-message .eyebrow {
   color:#f3e6cf;
   font:11px/1.5 Georgia,serif;
   letter-spacing:.25em;
+}
+body[data-page="profile"] #profile-content .guide-message .guide-number {
+  font-family:"Times New Roman",Times,serif;
+  font-variant-numeric:lining-nums tabular-nums;
 }
 body[data-page="profile"] #profile-content .guide-message h2 {
   margin:0;
@@ -107,4 +90,9 @@ body[data-page="profile"] #profile-content .guide-cta {
     margin-top:33px;
     padding:17px 20px;
   }
+}
+
+/* Reserve Guide 1's five-line description slot at narrow tablet widths. */
+@media (min-width:621px) and (max-width:769px) {
+  body[data-page="profile"] #profile-content .guide-lead { min-height:191.25px; }
 }
