@@ -141,3 +141,6 @@ body[data-page="profile"] .site { max-width:none; background:#f8f6f1; }
   .chapter-band::before { content:none; }
   .profile-hero-scene>img { height:100%; }
 }
+
+/* Let the selected reading emphasis lead the eye without changing headings. */
+#profile-content .profile-prose p strong { font-size:calc(1em + 1px); }
