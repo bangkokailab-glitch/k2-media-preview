@@ -10,19 +10,24 @@ body[data-page="profile"] #profile-content .guide-banner {
   background:none;
   scroll-margin-top:var(--fixed-header-height);
 }
-/* Reserve the fixed navigation space; shrink outer gaps before any text. */
+/* Keep Guide 1's top anchor; only the bottom space absorbs the fixed header. */
 @media (min-width:901px) and (min-height:600px) {
   body[data-page="profile"] #profile-content .guide-banner {
     flex-direction:column;
-    min-height:0;
+    min-height:calc(100px + var(--guide-content-height, 458px));
     max-height:calc(100svh - var(--fixed-header-height));
     padding-block:0;
   }
   body[data-page="profile"] #profile-content .guide-banner::before,
   body[data-page="profile"] #profile-content .guide-banner::after {
     content:"";
+    min-height:0;
+  }
+  body[data-page="profile"] #profile-content .guide-banner::before {
+    flex:0 0 100px;
+  }
+  body[data-page="profile"] #profile-content .guide-banner::after {
     flex:0 1 100px;
-    min-height:16px;
   }
   body[data-page="profile"] #profile-content .guide-content {
     flex:none;
