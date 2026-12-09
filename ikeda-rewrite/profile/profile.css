@@ -59,18 +59,6 @@ body[data-page="profile"] .site { max-width:none; background:#f8f6f1; }
 .founder-portrait { position:sticky; top:calc(var(--fixed-header-height) + 32px); margin:0; }
 .founder-portrait img { display:block; width:100%; height:auto; }
 .profile-chapter:last-of-type .profile-prose { padding-bottom:96px; }
-/* Profile-to-Guide 1: show the same family in a distinct outdoor scene. */
-#profile-content .guide-banner { min-height:710px; }
-#profile-content .guide-backdrop { display:block; background:#172017; }
-#profile-content .guide-backdrop img { display:block; width:100%; height:100%; object-fit:cover; object-position:72% center; }
-#profile-content .guide-veil { background:linear-gradient(90deg,rgba(11,19,13,.78),rgba(11,19,13,.63) 56%,rgba(11,19,13,.42)); }
-#profile-content .guide-content { position:relative; padding-block:94px 100px; }
-#profile-content .guide-message { max-width:1100px; margin-inline:auto; }
-#profile-content .guide-message .eyebrow { margin-bottom:28px; }
-#profile-content .guide-message h2 { font-size:clamp(32px,3.5vw,52px); line-height:1.55; }
-#profile-content .guide-message h2 span { white-space:normal; }
-#profile-content .guide-lead { max-width:1000px; margin:36px auto 0; font:400 18px/2.15 var(--profile-serif); letter-spacing:.025em; text-wrap:pretty; }
-#profile-content .guide-cta { min-width:320px; margin-top:42px; }
 /* Keep the shared Media / Guide / Family Office navigation aligned with login. */
 @media (min-width:1101px) {
   body[data-page="profile"] .header .nav#main-nav { grid-template-columns:repeat(3,minmax(0,1fr)) 190px; }
@@ -91,13 +79,8 @@ body[data-page="profile"] .site { max-width:none; background:#f8f6f1; }
 }
 @media (max-width:900px) {
   #profile-content { --profile-heading-size:29px; }
-  #profile-content .guide-banner { min-height:670px; }
-  #profile-content .guide-message h2 { font-size:clamp(29px,4.2vw,38px); }
-  #profile-content .guide-lead { font-size:16px; }
 }
-@media (max-width:900px) and (orientation:portrait) {
-  #profile-content .guide-backdrop img { object-position:center; }
-}
+
 @media (min-width:621px) and (max-width:900px) {
   .profile-hero { height:clamp(365px,calc(100svh - 360px),480px); }
 }
@@ -124,18 +107,9 @@ body[data-page="profile"] .site { max-width:none; background:#f8f6f1; }
   .profile-photo img { aspect-ratio:1.5; }
   .message-layout { display:block; }
   .founder-portrait { position:static; width:min(100%,480px); margin:0 0 32px; }
-  #profile-content .guide-content { padding-block:74px 84px; }
-  #profile-content .guide-lead { margin-top:30px; line-height:2.05; }
 }
 @media (max-width:600px) {
   #profile-content { --profile-heading-size:clamp(20px,5.5vw,27px); --profile-heading-leading:1.9; --profile-heading-spacing:.005em; }
-  #profile-content .guide-banner { min-height:730px; align-items:flex-start; }
-  #profile-content .guide-content { padding-block:64px 80px; }
-  #profile-content .guide-veil { background:linear-gradient(180deg,rgba(8,18,11,.74),rgba(8,18,11,.7) 54%,rgba(8,18,11,.37)); }
-  #profile-content .guide-message .eyebrow { font-size:10px; margin-bottom:25px; letter-spacing:.17em; }
-  #profile-content .guide-message h2 { font-size:clamp(22px,5.9vw,28px); line-height:1.7; letter-spacing:.005em; }
-  #profile-content .guide-lead { margin-top:26px; font-size:14px; line-height:2; letter-spacing:.015em; }
-  #profile-content .guide-cta { min-width:0; margin-top:32px; }
 }
 @media (max-width:620px) { .profile-hero { height:360px; } }
 @media (prefers-reduced-motion:reduce) {
