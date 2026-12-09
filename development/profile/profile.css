@@ -116,3 +116,28 @@ body[data-page="profile"] .site { max-width:none; background:#f8f6f1; }
   .chapter-band { background-attachment:scroll; }
   .profile-hero-scene>img { position:absolute; height:100%; }
 }
+
+/* Keep chapter photos fixed on touch devices without iOS background-attachment.
+   clip-path clips fixed descendants without changing their viewport origin. */
+@media (max-width:900px), (hover:none) and (pointer:coarse) {
+  .chapter-band { position:relative; isolation:isolate; clip-path:inset(0); }
+  .chapter-band::before {
+    content:"";
+    position:fixed;
+    inset:0 0 auto;
+    height:100vh;
+    height:100lvh;
+    z-index:0;
+    pointer-events:none;
+    background-image:inherit;
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+  }
+  .chapter-title { position:relative; z-index:1; }
+  .profile-hero-scene>img { height:100lvh; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .chapter-band::before { content:none; }
+  .profile-hero-scene>img { height:100%; }
+}

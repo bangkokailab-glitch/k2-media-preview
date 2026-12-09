@@ -152,3 +152,18 @@
   .k2-footer-visual .k2-footer-description { font-size:18px; line-height:2; }
   .k2-footer-visual .k2-footer-button { width:320px; height:58.5px; min-height:58.5px; margin-top:33px; padding:17px 20px; }
 }
+
+/* iOS does not implement background-attachment:fixed. Clip a viewport-fixed
+   photo to this section instead; content and layout stay in normal flow. */
+@media (max-width:900px), (hover:none) and (pointer:coarse) {
+  .k2-footer-visual { clip-path:inset(0); }
+  .k2-footer-visual::before {
+    position:fixed;
+    inset:0 0 auto;
+    height:100vh;
+    height:100lvh;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  .k2-footer-visual::before { position:absolute; inset:0; height:100%; }
+}
