@@ -37,4 +37,14 @@
   new ResizeObserver(alignContent).observe(header.querySelector('.header-inner'));
   document.fonts.ready.then(alignContent);
   alignContent();
+
+  // Preserve Guide 1's top anchor when the fixed header reduces the photo area.
+  // Its content height is measured so shorter windows can scroll without clipping.
+  const guideContent = main.querySelector('.guide-content');
+  const measureGuideContent = () => {
+    main.style.setProperty('--guide-content-height', `${guideContent.getBoundingClientRect().height}px`);
+  };
+  new ResizeObserver(measureGuideContent).observe(guideContent);
+  document.fonts.ready.then(measureGuideContent);
+  measureGuideContent();
 })();
