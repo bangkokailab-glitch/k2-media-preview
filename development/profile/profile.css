@@ -5,6 +5,7 @@ body[data-page="profile"] .site { max-width:none; background:#f8f6f1; }
   --profile-left:max(24px,calc((100vw - 1200px) / 2));
   --profile-width:min(1187px,calc(100vw - 48px));
   --chapter-height:320px;
+  --profile-body-size:19.125px;
   --profile-heading-size:clamp(28px,2.55vw,40px);
   --profile-heading-leading:1.8;
   --profile-heading-spacing:.045em;
@@ -32,7 +33,7 @@ body[data-page="profile"] .site { max-width:none; background:#f8f6f1; }
 .profile-intro-portrait { display:grid; grid-template-rows:subgrid; grid-column:1; grid-row:1 / span 2; margin:0; }
 .profile-intro-portrait img { display:block; width:100%; height:auto; align-self:center; }
 .profile-intro-portrait figcaption { margin:0; text-align:center; }
-#profile-content .profile-intro>p { grid-column:2; grid-row:1; align-self:center; margin:0; font:400 20px/2.15 var(--profile-serif); letter-spacing:.035em; }
+#profile-content .profile-intro>p { grid-column:2; grid-row:1; align-self:center; margin:0; font:400 var(--profile-body-size)/2.15 var(--profile-serif); letter-spacing:.035em; }
 .profile-chapter { scroll-margin-top:var(--fixed-header-height); }
 .chapter-band { height:var(--chapter-height); width:100%; display:flex; align-items:center; color:#fffaf0; background-color:#28231c; background-size:cover; background-repeat:no-repeat; background-position:center; background-attachment:scroll,fixed; }
 .chapter-title { text-align:center; }
@@ -45,7 +46,7 @@ body[data-page="profile"] .site { max-width:none; background:#f8f6f1; }
 #profile-content .chapter-english { margin:0 0 20px; font:400 calc(var(--profile-heading-size) * .8)/1.2 Georgia,"Times New Roman",serif; letter-spacing:.12em; color:#d2bd96; }
 #profile-content .chapter-title h2 { margin:0; font:400 var(--profile-heading-size)/var(--profile-heading-leading) var(--profile-serif); letter-spacing:var(--profile-heading-spacing); text-wrap:balance; }
 .profile-prose { padding-block:72px 80px; }
-#profile-content .profile-prose p { margin:0 0 25px; font:400 18px/2.15 var(--profile-serif); letter-spacing:.035em; overflow-wrap:anywhere; }
+#profile-content .profile-prose p { margin:0 0 25px; font:400 var(--profile-body-size)/2.15 var(--profile-serif); letter-spacing:.035em; overflow-wrap:anywhere; }
 #profile-content .profile-prose p:last-child { margin-bottom:0; }
 /* Existing editorial photos alternate beside their related original paragraphs. */
 .profile-story { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:32px; align-items:start; margin-block:32px; }
@@ -96,11 +97,11 @@ body[data-page="profile"] .site { max-width:none; background:#f8f6f1; }
   .profile-intro { grid-template-columns:minmax(0,1fr); gap:28px; padding-block:44px 48px; }
   .profile-intro-portrait { display:block; grid-column:auto; grid-row:auto; width:min(100%,240px); justify-self:center; }
   .profile-intro-portrait figcaption { margin-top:22px; }
-  #profile-content .profile-intro>p { grid-column:auto; grid-row:auto; font-size:17px; line-height:2.05; }
+  #profile-content .profile-intro>p { grid-column:auto; grid-row:auto; line-height:2.05; }
   #profile-content .chapter-english { margin-bottom:18px; }
   .chapter-band { background-attachment:scroll; }
   .profile-prose { padding-block:44px 48px; }
-  #profile-content .profile-prose p { font-size:16px; line-height:2.05; letter-spacing:.02em; margin-bottom:22px; }
+  #profile-content .profile-prose p { line-height:2.05; letter-spacing:.02em; margin-bottom:22px; }
   .profile-story { display:flex; flex-direction:column; gap:24px; margin-block:32px; }
   .profile-story:first-child { margin-top:0; }
   .profile-story-copy { width:100%; }
@@ -111,7 +112,11 @@ body[data-page="profile"] .site { max-width:none; background:#f8f6f1; }
 @media (max-width:600px) {
   #profile-content { --profile-heading-size:clamp(20px,5.5vw,27px); --profile-heading-leading:1.9; --profile-heading-spacing:.005em; }
 }
-@media (max-width:620px) { .profile-hero { height:360px; } }
+/* Match the guide reading-size breakpoint, independently of the profile layout. */
+@media (max-width:620px) {
+  #profile-content { --profile-body-size:18px; }
+  .profile-hero { height:360px; }
+}
 @media (prefers-reduced-motion:reduce) {
   .chapter-band { background-attachment:scroll; }
   .profile-hero-scene>img { position:absolute; height:100%; }
