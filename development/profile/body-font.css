@@ -1,0 +1,27 @@
+/* Set reading text families without changing geometry.
+   All reading text, including photo-overlay descriptions, uses the body family.
+   Headings, the founder name and buttons retain their own fonts. */
+:root {
+  --ikeda-body-font:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Noto Sans JP",Meiryo,"Segoe UI",sans-serif;
+}
+
+#profile-content .profile-intro > p,
+#profile-content .profile-role,
+.k2-footer-visual .k2-footer-description,
+#profile-content .profile-prose :is(p,li,dt,dd,td,th,caption,figcaption,small),
+.header .nav > .nav-item,
+.header .nav > .nav-item :is(.nav-en,.nav-ja),
+.site-footer .footer-major > .nav-item,
+.site-footer .footer-major > .nav-item :is(.nav-en,.nav-ja),
+.site-footer .footer-bottom nav a,
+.profile-skip {
+  font-family:var(--ikeda-body-font);
+}
+
+/* Inline links follow their surrounding reading text; button links are excluded. */
+#profile-content :is(.profile-prose,.profile-intro > p) :is(p,li,dt,dd,td,th,caption,figcaption,small) a:not([class*="btn"]):not([class*="button"]),
+#profile-content .profile-intro > p > a:not([class*="btn"]):not([class*="button"]),
+.k2-footer-visual .k2-footer-description a:not([class*="btn"]):not([class*="button"]) {
+  font-family:inherit;
+  font-size:inherit;
+}
