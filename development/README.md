@@ -2,7 +2,7 @@
 
 公開入口: https://bangkokailab-glitch.github.io/k2-media-preview/development/
 
-- メディアトップ、20記事、5カテゴリー、検索・キーワード・ページ送りを接続。
+- メディアトップ、20記事、6カテゴリー、検索・キーワード・ページ送りを接続。
 - 著者情報、会社概要、プライバシーポリシー、利用規約、一般お問い合わせへ移動できます。
 - ヘッダー・フッター・記事内・スマートフォンのGuideとFamily Office導線を公開テストURLへ接続。Guide1→2→3→FAQ→LPを確認できます。
 - `/review/` からページを一覧で確認できます。
@@ -10,4 +10,13 @@
 - 記事には既存の仮原稿が含まれます。会社概要・規約・プライバシーは提供原稿、著者情報も提供原稿を維持しています。
 - お問い合わせは入力確認のみで送信しません。MY FAMILY OFFICE LOGINは準備中です。
 
-`node development/build.mjs` で34HTMLとroutes.jsonを生成します。著者情報は独立したHTMLを維持し、routes.jsonに確認先だけ登録します。
+`node development/build.mjs` で35HTMLとroutes.jsonを生成します。著者情報は独立したHTMLを維持し、routes.jsonに確認先だけ登録します。
+
+## 記事データと本番表示
+
+- 公開日は記事の `publishedAt`（実際の公開日、YYYY-MM-DD）から表示します。未設定・不正な日付のダミー表示は行いません。
+- キーワードは表示対象の記事の `tags` から重複・空欄を除いて自動生成します。記事のないキーワードを別途掲載しません。
+- 通常のビルドはテスト表示です。`K2_SITE_ENV=production node development/build.mjs` は比較用記事（`comparisonOnly`）・下書き（`status: 'draft'`）と「比較表示用」のキーワードを表示対象から除きます。
+- この切替は表示の確認用であり、公開作業を実行しません。現時点の記事は仮原稿です。本番の正式記事・公開日・画像への差し替え、フォーム送信環境の設定は別途必要です。テストサイトのnoindex設定も維持しています。
+- ローカルで本番表示を確認した後は、通常の `node development/build.mjs` でテスト表示へ戻します。
+- `node --test development/tests/article-listing.test.mjs` で公開日・キーワード・絞り込み・文字保持を確認できます。

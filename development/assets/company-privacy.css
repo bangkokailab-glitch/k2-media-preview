@@ -1,48 +1,48 @@
-/* Shared reading frame for the company and privacy pages only. */
-body:is([data-page="company"], [data-page="privacy"]) {
+/* Shared reading frame for company, privacy, terms and contact pages. */
+body:is([data-page="company"], [data-page="privacy"], [data-page="terms"], [data-page="contact"]) {
   --legal-paper: #faf7f0;
   --legal-ink: #302a24;
   background: var(--legal-paper);
   color: var(--legal-ink);
 }
-body:is([data-page="company"], [data-page="privacy"]) .site {
+body:is([data-page="company"], [data-page="privacy"], [data-page="terms"], [data-page="contact"]) .site {
   --paper: var(--legal-paper);
   --ink: var(--legal-ink);
   background: var(--legal-paper);
   color: var(--legal-ink);
 }
-body:is([data-page="company"], [data-page="privacy"]) .site .basic-page {
+body:is([data-page="company"], [data-page="privacy"], [data-page="terms"], [data-page="contact"]) .site .basic-page {
   width: calc(100% - 48px);
   max-width: 760px;
   margin-inline: auto;
   padding: 72px 0 96px;
 }
-body:is([data-page="company"], [data-page="privacy"]) .page-heading {
+body:is([data-page="company"], [data-page="privacy"], [data-page="terms"], [data-page="contact"]) .page-heading {
   margin-bottom: 48px;
 }
-body:is([data-page="company"], [data-page="privacy"]) .basic-page .page-heading h1 {
+body:is([data-page="company"], [data-page="privacy"], [data-page="terms"], [data-page="contact"]) .basic-page .page-heading h1 {
   font-size: clamp(28px, 3vw, 38px);
   color: var(--legal-ink);
 }
-body:is([data-page="company"], [data-page="privacy"]) .basic-page :is(p, li, dt, dd) {
+body:is([data-page="company"], [data-page="privacy"], [data-page="terms"], [data-page="contact"]) .basic-page :is(p, li, dt, dd) {
   font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
   font-size: 16px;
   line-height: 2;
   color: var(--legal-ink);
 }
-body:is([data-page="company"], [data-page="privacy"]) .basic-page .eyebrow {
+body:is([data-page="company"], [data-page="privacy"], [data-page="terms"], [data-page="contact"]) .basic-page .eyebrow {
   font-size: 11px;
   color: #665642;
 }
-body:is([data-page="company"], [data-page="privacy"]) .page-lead {
+body:is([data-page="company"], [data-page="privacy"], [data-page="terms"], [data-page="contact"]) .page-lead {
   max-width: none;
   width: 100%;
   margin-top: 32px;
 }
-body:is([data-page="company"], [data-page="privacy"]) .basic-section {
+body:is([data-page="company"], [data-page="privacy"], [data-page="terms"], [data-page="contact"]) .basic-section {
   margin-top: 40px;
 }
-body:is([data-page="company"], [data-page="privacy"]) .basic-section h2 {
+body:is([data-page="company"], [data-page="privacy"], [data-page="terms"], [data-page="contact"]) .basic-section h2 {
   font-size: 22px;
   line-height: 1.8;
   color: var(--legal-ink);
@@ -58,36 +58,60 @@ body[data-page="company"] .company-table > div {
   border-color: #cfc5b5;
 }
 body[data-page="company"] .company-table dt { font-weight: 600; }
-body:is([data-page="company"], [data-page="privacy"]) .basic-page a {
+body:is([data-page="company"], [data-page="privacy"], [data-page="terms"], [data-page="contact"]) .basic-page a {
   color: inherit;
   text-decoration: underline;
   text-underline-offset: 5px;
   text-decoration-thickness: 1px;
 }
-body[data-page="privacy"] .legal-meta {
+body:is([data-page="privacy"], [data-page="terms"]) .legal-meta {
   margin-top: 48px;
   border-top: 1px solid #cfc5b5;
   padding-top: 28px;
 }
-body[data-page="privacy"] .legal-meta p {
+body:is([data-page="privacy"], [data-page="terms"]) .legal-meta p {
   margin: 0 0 8px;
   font-size: 15px;
   font-weight: 400;
   line-height: 1.9;
 }
-body[data-page="privacy"] .legal-meta a { font: inherit; }
+body:is([data-page="privacy"], [data-page="terms"]) .legal-meta a { font: inherit; }
 @media (max-width: 600px) {
-  body:is([data-page="company"], [data-page="privacy"]) .site .basic-page {
+  body:is([data-page="company"], [data-page="privacy"], [data-page="terms"], [data-page="contact"]) .site .basic-page {
     width: calc(100% - 40px);
     padding-block: 48px 64px;
   }
-  body:is([data-page="company"], [data-page="privacy"]) .page-heading { margin-bottom: 32px; }
-  body:is([data-page="company"], [data-page="privacy"]) .basic-page :is(p, li, dt, dd) { font-size: 15px; }
-  body:is([data-page="company"], [data-page="privacy"]) .basic-section h2 { font-size: 20px; }
+  body:is([data-page="company"], [data-page="privacy"], [data-page="terms"], [data-page="contact"]) .page-heading { margin-bottom: 32px; }
+  body:is([data-page="company"], [data-page="privacy"], [data-page="terms"], [data-page="contact"]) .basic-page :is(p, li, dt, dd) { font-size: 15px; }
+  body:is([data-page="company"], [data-page="privacy"], [data-page="terms"], [data-page="contact"]) .basic-section h2 { font-size: 20px; }
   body[data-page="company"] .company-table > div {
     grid-template-columns: 1fr;
     gap: 8px;
     padding: 22px 0;
   }
-  body[data-page="privacy"] .legal-meta p { font-size: 14px; }
+  body:is([data-page="privacy"], [data-page="terms"]) .legal-meta p { font-size: 14px; }
+}
+
+/* Keep the page heading aligned with the other information pages. */
+body[data-page="contact"] .contact-form,
+body[data-page="contact"] .form-state {
+  max-width:720px;
+  width:100%;
+  margin-inline:auto;
+}
+body[data-page="contact"] .contact-service-note { margin:0 0 24px; }
+body[data-page="contact"] .contact-service-note a { font:inherit; }
+body[data-page="contact"] .sample-note { margin-bottom:32px; }
+body[data-page="contact"] .contact-form .form-field > label > span:not(.consent-label span) {
+  border:0;
+  padding:0;
+  background:none;
+  color:var(--legal-ink);
+  font-size:13px!important;
+  font-weight:400;
+}
+body[data-page="contact"] .form-field > input,
+body[data-page="contact"] .form-field textarea {
+  background:#fffdf8;
+  color:var(--legal-ink);
 }

@@ -259,7 +259,7 @@ export const staticPages = {
         ]
       },
       {
-        "title": "6. お問い合わせ",
+        "title": "6. お問い合わせ・規約の変更",
         "blocks": [
           {
             "type": "paragraph",
