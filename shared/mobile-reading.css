@@ -20,7 +20,9 @@
     grid-template-columns:minmax(0,.64fr) minmax(0,.36fr);
   }
   .site .article-info { min-width:0; }
-  .site .article-info h3 { width:100%; max-width:none; }
+  body[data-page] .site .article-info h3 { width:100%; max-width:none; text-wrap:wrap; }
+  /* Japanese headlines fill the line; word groups must not reserve empty space. */
+  .site .article-info h3 .article-title-word { display:inline; white-space:normal; overflow-wrap:normal; }
   body.series-guide.guide-faq #top .article .faq-answer { display:block; }
   body.series-guide.guide-faq #top .article .faq-answer-mark { display:block; margin-bottom:8px; }
   body.series-guide.guide-faq #top .article .faq-answer-copy { width:100%; max-width:none; }
