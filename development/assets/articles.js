@@ -1,4 +1,4 @@
-// Layout preview sample content. No publication dates or attributed claims.
+// Layout preview sample content. No invented publication dates.
 export const articles = [
   {
     "slug": "business-owner-next-stage",
@@ -242,13 +242,14 @@ export const articles = [
   {
     "slug": "overseas-education-family-assets",
     "title": "子どもの海外教育と資産形成を一緒に考える",
-    "category": "global",
+    "category": "family-legacy",
     "image": "campus.png",
     "alt": "緑に囲まれた海外の大学キャンパス",
     "tags": [
       "教育",
       "家族",
-      "海外生活"
+      "海外生活",
+      "海外教育"
     ],
     "intro": "子どもの海外教育を考えると、学校選びだけでなく家族の暮らしや仕事にも話が広がります。費用の準備も含めて全体を見渡すことで、選択肢を丁寧に比べやすくなります。教育を資産形成の手段とせず、子どもと家族の希望から考えることが出発点です。",
     "sections": [
@@ -557,7 +558,7 @@ export const articles = [
   {
     "slug": "family-conversations-about-succession",
     "title": "事業承継を考えるとき、家族と何を話すか",
-    "category": "business",
+    "category": "family-legacy",
     "image": "article-architecture.png",
     "alt": "事業の歩みを感じさせる石造りの建物",
     "tags": [

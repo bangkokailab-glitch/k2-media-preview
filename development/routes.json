@@ -63,13 +63,19 @@
     "route": "category/assets/",
     "page": "category",
     "key": "assets",
-    "title": "資産運用"
+    "title": "資産戦略"
   },
   {
     "route": "category/business/",
     "page": "category",
     "key": "business",
-    "title": "経営者"
+    "title": "事業・経営"
+  },
+  {
+    "route": "category/family-legacy/",
+    "page": "category",
+    "key": "family-legacy",
+    "title": "家族・次世代"
   },
   {
     "route": "category/global/",
