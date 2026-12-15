@@ -27,7 +27,7 @@
     "route": "company/",
     "page": "company",
     "key": "",
-    "title": "会社概要・運営者情報"
+    "title": "会社概要"
   },
   {
     "route": "privacy/",

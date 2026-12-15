@@ -1,0 +1,35 @@
+/* Client photographs retain their original framing and resolution. */
+#profile-content .profile-photo--original img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto;
+  object-fit: contain;
+}
+.profile-story--portrait-flow { display: flow-root; }
+.profile-story--portrait-flow .profile-photo {
+  float: right;
+  width: 32%;
+  margin: 0 0 24px 36px;
+}
+.profile-story--portrait-flow .profile-story-copy { display: contents; }
+.profile-story--forest { grid-template-columns: minmax(0, 1fr) minmax(0, 32%); }
+.profile-travel-photo { max-width: 800px; margin: 36px auto; }
+.message-layout--landscape { display: block; }
+.message-layout--landscape .founder-portrait {
+  position: static;
+  max-width: 100%;
+  width: 100%;
+  margin: 0 0 40px;
+}
+@media (max-width: 767px) {
+  .profile-story--portrait-flow { display: flex; }
+  .profile-story--portrait-flow .profile-photo {
+    float: none;
+    width: min(100%, 330px);
+    margin: 0 auto;
+  }
+  .profile-story--portrait-flow .profile-story-copy { display: block; }
+  .profile-story--forest .profile-photo { width: min(100%, 360px); margin-inline: auto; }
+  .profile-travel-photo { margin-block: 28px; }
+  .message-layout--landscape .founder-portrait { margin-bottom: 28px; }
+}

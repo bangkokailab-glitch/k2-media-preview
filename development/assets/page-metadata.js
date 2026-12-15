@@ -12,7 +12,7 @@ export const pageMetadata = {
     "description": "K2 Family Office創業者・河合圭のプロフィール。金融業界での経験、海外での学びと生活、武道や茶道を通じて形づくられた人生観と、本人と家族の人生設計に向けた思いを紹介します。"
   },
   "company": {
-    "title": "会社概要・運営者情報｜K2 Family Office",
+    "title": "会社概要｜K2 Family Office",
     "description": "K2 Family Officeの運営会社K2 Holdingsをご紹介します。ファミリーオフィス設計、資産・事業・家族に関する総合的な設計支援という事業内容と、一般お問い合わせ窓口をご案内します。"
   },
   "privacy": {

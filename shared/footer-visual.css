@@ -82,16 +82,16 @@
   display:block;
   box-sizing:border-box;
   width:100%;
-  max-width:760px;
+  max-width:840px;
   height:var(--k2-description-height);
-  margin:22px auto 0;
+  margin:14px auto 0;
   padding:0;
   border:0;
   color:#fffdf7;
   font:500 19.125px/2 "Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;
   letter-spacing:.02em;
   text-align:center;
-  text-wrap:wrap;
+  text-wrap:pretty;
   word-break:normal;
   overflow-wrap:normal;
   -webkit-text-stroke:.1px currentColor;
@@ -167,3 +167,15 @@
 @media (prefers-reduced-motion:reduce) {
   .k2-footer-visual::before { position:absolute; inset:0; height:100%; }
 }
+
+/* Keep short terms intact without prescribing narrow, ragged lines. */
+.k2-footer-description .k2-footer-phrase { white-space:nowrap; }
+.k2-footer-visual .k2-footer-description > p {
+  margin:0;
+  padding:0;
+  color:inherit;
+  font:inherit;
+  letter-spacing:inherit;
+  text-shadow:inherit;
+}
+.k2-footer-visual .k2-footer-description .k2-footer-signoff { margin-top:1em; }

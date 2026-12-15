@@ -5,7 +5,7 @@
 export const staticPages = {
   company: {
     eyebrow: 'COMPANY',
-    title: '会社概要・運営者情報',
+    title: '会社概要',
     contentStatus: 'provided',
     lead: '',
     rows: [
@@ -121,11 +121,11 @@ export const staticPages = {
         ]
       },
       {
-        "title": "5. 開示・訂正・削除等のお問い合わせ",
+        "title": "5. 開示・訂正・削除等への対応",
         "blocks": [
           {
             "type": "paragraph",
-            "text": "お客様は、ご自身の個人情報について、開示、訂正、利用停止、削除その他の対応を希望する場合、本サイトの一般お問い合わせフォームからご連絡いただけます。"
+            "text": "お客様は、ご自身の個人情報について、開示、訂正、利用停止、削除その他の対応を希望することができます。"
           },
           {
             "type": "paragraph",

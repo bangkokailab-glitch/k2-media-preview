@@ -1,0 +1,93 @@
+/* Shared reading frame for the company and privacy pages only. */
+body:is([data-page="company"], [data-page="privacy"]) {
+  --legal-paper: #faf7f0;
+  --legal-ink: #302a24;
+  background: var(--legal-paper);
+  color: var(--legal-ink);
+}
+body:is([data-page="company"], [data-page="privacy"]) .site {
+  --paper: var(--legal-paper);
+  --ink: var(--legal-ink);
+  background: var(--legal-paper);
+  color: var(--legal-ink);
+}
+body:is([data-page="company"], [data-page="privacy"]) .site .basic-page {
+  width: calc(100% - 48px);
+  max-width: 760px;
+  margin-inline: auto;
+  padding: 72px 0 96px;
+}
+body:is([data-page="company"], [data-page="privacy"]) .page-heading {
+  margin-bottom: 48px;
+}
+body:is([data-page="company"], [data-page="privacy"]) .basic-page .page-heading h1 {
+  font-size: clamp(28px, 3vw, 38px);
+  color: var(--legal-ink);
+}
+body:is([data-page="company"], [data-page="privacy"]) .basic-page :is(p, li, dt, dd) {
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+  font-size: 16px;
+  line-height: 2;
+  color: var(--legal-ink);
+}
+body:is([data-page="company"], [data-page="privacy"]) .basic-page .eyebrow {
+  font-size: 11px;
+  color: #665642;
+}
+body:is([data-page="company"], [data-page="privacy"]) .page-lead {
+  max-width: none;
+  width: 100%;
+  margin-top: 32px;
+}
+body:is([data-page="company"], [data-page="privacy"]) .basic-section {
+  margin-top: 40px;
+}
+body:is([data-page="company"], [data-page="privacy"]) .basic-section h2 {
+  font-size: 22px;
+  line-height: 1.8;
+  color: var(--legal-ink);
+}
+body[data-page="company"] .company-table {
+  margin: 0;
+  border-color: #b8ac99;
+}
+body[data-page="company"] .company-table > div {
+  grid-template-columns: 132px minmax(0, 1fr);
+  gap: 32px;
+  padding: 28px 8px;
+  border-color: #cfc5b5;
+}
+body[data-page="company"] .company-table dt { font-weight: 600; }
+body:is([data-page="company"], [data-page="privacy"]) .basic-page a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-thickness: 1px;
+}
+body[data-page="privacy"] .legal-meta {
+  margin-top: 48px;
+  border-top: 1px solid #cfc5b5;
+  padding-top: 28px;
+}
+body[data-page="privacy"] .legal-meta p {
+  margin: 0 0 8px;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.9;
+}
+body[data-page="privacy"] .legal-meta a { font: inherit; }
+@media (max-width: 600px) {
+  body:is([data-page="company"], [data-page="privacy"]) .site .basic-page {
+    width: calc(100% - 40px);
+    padding-block: 48px 64px;
+  }
+  body:is([data-page="company"], [data-page="privacy"]) .page-heading { margin-bottom: 32px; }
+  body:is([data-page="company"], [data-page="privacy"]) .basic-page :is(p, li, dt, dd) { font-size: 15px; }
+  body:is([data-page="company"], [data-page="privacy"]) .basic-section h2 { font-size: 20px; }
+  body[data-page="company"] .company-table > div {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 22px 0;
+  }
+  body[data-page="privacy"] .legal-meta p { font-size: 14px; }
+}
