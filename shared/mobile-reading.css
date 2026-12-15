@@ -1,0 +1,32 @@
+/* Phone reading: preserve type sizes; fill the available reading column. */
+@media (max-width:767px) {
+  body[data-page] { --media-side-space:20px; }
+  .site .article-info h3,
+  .site .page-lead,
+  .site .article-prose p,
+  .site .profile-prose p,
+  .article .prose p,
+  .article .opening-lead,
+  .article .chapter-two-lead p,
+  .article .statement p,
+  body.series-guide.guide-faq #top .article .faq-answer-copy p { text-wrap:wrap; line-break:strict; }
+  body[data-page="home"] .newsroom-card .article-card-link,
+  body[data-page="home"] .newsroom-card.newsroom-card-large .article-card-link,
+  body[data-page="home"] .newsroom-card:not(.newsroom-card-large) .article-card-link {
+    grid-template-columns:minmax(0,.36fr) minmax(0,.64fr);
+    gap:16px;
+  }
+  body[data-page="home"] .newsroom-card:nth-child(even) .article-card-link {
+    grid-template-columns:minmax(0,.64fr) minmax(0,.36fr);
+  }
+  .site .article-info { min-width:0; }
+  .site .article-info h3 { width:100%; max-width:none; }
+  body.series-guide.guide-faq #top .article .faq-answer { display:block; }
+  body.series-guide.guide-faq #top .article .faq-answer-mark { display:block; margin-bottom:8px; }
+  body.series-guide.guide-faq #top .article .faq-answer-copy { width:100%; max-width:none; }
+  .k2-footer-visual .k2-footer-description { width:100%; max-width:none; text-wrap:wrap; }
+  .k2-footer-description .k2-footer-phrase { white-space:normal; }
+}
+
+/* Preserve desktop title wrapping when phone word groups are present. */
+@media (min-width:768px) { .newsroom-card .article-title-word { display:inline; } }
