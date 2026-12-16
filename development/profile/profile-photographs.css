@@ -1,23 +1,7 @@
-/* Client photographs retain their original framing and resolution. */
+/* Preserve newly supplied photographs without changing the approved story layout. */
 #profile-content .profile-photo--original img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: auto;
-  object-fit: contain;
-}
-.profile-story--portrait-flow { display: flow-root; }
-.profile-story--portrait-flow .profile-photo {
-  float: right;
-  width: 32%;
-  margin: 0 0 24px 36px;
-}
-.profile-story--portrait-flow .profile-story-copy { display: contents; }
-@media (max-width: 767px) {
-  .profile-story--portrait-flow { display: flex; }
-  .profile-story--portrait-flow .profile-photo {
-    float: none;
-    width: min(100%, 330px);
-    margin: 0 auto;
-  }
-  .profile-story--portrait-flow .profile-story-copy { display: block; }
+  width:100%;
+  height:auto;
+  aspect-ratio:auto;
+  object-fit:contain;
 }

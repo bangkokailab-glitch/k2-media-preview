@@ -13,7 +13,6 @@
   padding:100px 24px;
   border:0;
   overflow:clip;
-  clip-path:inset(0);
   background:#1a1714;
   color:#fffdf7;
   text-align:center;
@@ -23,10 +22,8 @@
 }
 .k2-footer-visual::before {
   content:"";
-  position:fixed;
-  inset:0 0 auto;
-  height:100vh;
-  height:100lvh;
+  position:absolute;
+  inset:0;
   z-index:0;
   pointer-events:none;
   background-image:linear-gradient(180deg,rgba(14,8,5,.58),rgba(14,8,5,.70)),var(--k2-photo);
@@ -85,16 +82,17 @@
   display:block;
   box-sizing:border-box;
   width:100%;
-  max-width:840px;
+  max-width:760px;
   height:auto;
-  margin:14px auto 0;
+  min-height:var(--k2-description-height);
+  margin:22px auto 0;
   padding:0;
   border:0;
   color:#fffdf7;
   font:500 19.125px/2 "Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;
   letter-spacing:.02em;
   text-align:center;
-  text-wrap:pretty;
+  text-wrap:wrap;
   word-break:normal;
   overflow-wrap:normal;
   -webkit-text-stroke:.1px currentColor;
@@ -156,16 +154,24 @@
   .k2-footer-visual .k2-footer-button { width:320px; height:58.5px; min-height:58.5px; margin-top:33px; padding:17px 20px; }
 }
 
-/* The viewport-fixed photo is clipped to its section on desktop and mobile.
-   Reduced motion does not disable this static background. */
-/* Keep short terms intact without prescribing narrow, ragged lines. */
-.k2-footer-description .k2-footer-phrase { white-space:nowrap; }
-.k2-footer-visual .k2-footer-description > p {
-  margin:0;
-  padding:0;
-  color:inherit;
-  font:inherit;
-  letter-spacing:inherit;
-  text-shadow:inherit;
+/* iOS does not implement background-attachment:fixed. Clip a viewport-fixed
+   photo to this section instead; content and layout stay in normal flow. */
+@media (max-width:900px), (hover:none) and (pointer:coarse) {
+  .k2-footer-visual { clip-path:inset(0); }
+  .k2-footer-visual::before {
+    position:fixed;
+    inset:0 0 auto;
+    height:100vh;
+    height:100lvh;
+  }
 }
+@media (prefers-reduced-motion:reduce) {
+  .k2-footer-visual::before { position:absolute; inset:0; height:100%; }
+}
+
+/* Accommodate the new FAQ paragraphs without changing the baseline type. */
+.k2-footer-visual .k2-footer-description > p { margin:0; padding:0; font:inherit; color:inherit; letter-spacing:inherit; }
 .k2-footer-visual .k2-footer-description .k2-footer-signoff { margin-top:1em; }
+/* Keep the requested static fixed background on every screen. */
+.k2-footer-visual { clip-path:inset(0); }
+.k2-footer-visual::before { position:fixed; inset:0 0 auto; height:100vh; height:100lvh; }

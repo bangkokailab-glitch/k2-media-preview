@@ -1,32 +1,12 @@
-/* Shared search and keyword controls retain the approved Media palette. */
-.site .search-form { color:var(--ink); border-color:var(--line); }
-.site .search-form input::placeholder { color:#66533f; opacity:1; }
-.site .tag-list a { color:var(--ink); border-color:var(--line); }
-.site .tag-list a:hover { background:#d6c3a8; }
-.site .tag-list a[aria-current="page"] { background:var(--ink); color:var(--paper); border-color:var(--ink); }
+/* New keyword links use the approved Media typography and palette. */
 .search-tools { display:flex; align-items:center; gap:32px; margin-bottom:44px; }
 .search-page .search-tools .search-results { flex:1 1 auto; min-width:0; max-width:650px; margin:0; }
-.search-tools .keyword-index-link { flex:0 0 auto; white-space:nowrap; color:var(--ink); }
-
-/* Use Media's existing 1000px frame, with a shorter introduction-to-list gap. */
-body[data-page="category"] .category-hero { padding-block:16px 36px; }
-body[data-page="category"] .listing-area { padding-top:32px; }
-body[data-page="category"] .search-results { margin-bottom:36px; }
-body:is([data-page="category"],[data-page="archive"],[data-page="search"],[data-page="tags"]) .article-info h3 {
-  word-break:normal;
-  overflow-wrap:normal;
-  line-break:strict;
-  text-wrap:pretty;
-}
-.article-title-word { display:inline-block; max-width:100%; overflow-wrap:anywhere; }
-
+.search-tools .keyword-index-link { flex:0 0 auto; white-space:nowrap; color:inherit; }
+.article-title-word { display:inline; }
 @media (max-width:600px) {
-  body[data-page="category"] .category-hero { padding-block:8px 24px; gap:24px; }
-  body[data-page="category"] .listing-area { padding-top:24px; }
-  body[data-page="category"] .search-results { margin-bottom:28px; }
   .search-tools { gap:16px; margin-bottom:32px; }
   .search-page .search-tools .search-results button { padding-inline:8px; }
-  .search-tools .keyword-index-link { font-size:14px!important; padding-bottom:5px; }
+  .search-tools .keyword-index-link { font-size:14px; padding-bottom:5px; }
 }
 @media (max-width:359px) {
   .search-tools { flex-wrap:wrap; gap:12px; }
