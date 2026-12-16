@@ -1,3 +1,4 @@
+import {applySeo} from './seo.js?v=20261216-seo';
 import {categories} from './categories.js?v=20261215';
 import {filterArticles, publicationDate, displayArticles, keywordsForArticles, titleParts} from './article-listing.js?v=20261215-refinements';
 import {initLoginNotice} from './login-notice.js?v=20261215';
@@ -40,7 +41,7 @@ function authorProposal(place){return renderAuthorCard('card-c',place,{photoUrl:
 const cat=slug=>categories.find(c=>c.slug===slug)||categories[0];
 const articleUrl=a=>path('articles/'+a.slug+'/');
 const tagUrl=t=>path('tags/',{tag:t});
-const destinations={guide:'https://bangkokailab-glitch.github.io/k2-guide01-preview/5/',service:'https://makiringgg.github.io/k2-family-office-preview/?v=11&updated=20261115-7fd0b696'};
+const destinations={guide:'https://bangkokailab-glitch.github.io/k2-guide01-preview/5/',service:'https://makiringgg.github.io/k2-family-office-preview/'};
 const destinationLink=(label,destination,cls='')=>`<a class="${cls}" href="${esc(destinations[destination])}">${label}</a>`;
 function searchForm(value='',place='header',category='',archive=false){return `<form class="search-form search-${place}" action="${path(archive?'archive/':'search/')}" role="search">${category?`<input type="hidden" name="category" value="${esc(category)}">`:""}<label class="sr-only" for="search-${place}">記事をキーワードで検索</label><input type="search" name="q" id="search-${place}" placeholder="キーワード検索" value="${esc(value)}" maxlength="100"><button type="submit" aria-label="記事を検索する">検索</button></form>`}
 function searchTools(value='',showKeywords=true){return `<div class="search-tools">${searchForm(value,'results')}${showKeywords?`<a class="text-link keyword-index-link" href="${path('tags/')}">キーワード一覧へ</a>`:''}</div>`}
@@ -54,7 +55,8 @@ function categoryNav(active=''){return `<nav class="wrap categories" aria-label=
 function card(a,variant="regular"){return `<article class="article-card"><a class="article-card-link" href="${articleUrl(a)}" aria-label="${esc(a.title)}"><div class="article-image"><img ${articlePhotoAttrs(a,imageSizes[variant]||imageSizes.regular)} alt="" loading="lazy" width="660" height="400"></div><div class="article-info">${preview&&a.comparisonOnly?'<p class="comparison-story-note">比較表示用の仮記事</p>':''}<div class="article-meta"><span>${cat(a.category).name}</span>${publicationDate(a)}</div><h3>${articleTitle(a.title)}</h3><p class="article-excerpt">${esc(a.intro)}</p></div></a></article>`}
 function pagination(total,current,extra={}){const count=Math.ceil(total/9);if(count<2)return '';return `<nav class="pagination" aria-label="記事一覧のページ送り">${current>1?`<a class="next" href="${listUrl(current-1,extra)}">前へ</a>`:''}${Array.from({length:count},(_,i)=>i+1).map(n=>n===current?`<span aria-current="page">${n}</span>`:`<a href="${listUrl(n,extra)}" aria-label="${n}ページ目">${n}</a>`).join('')}${current<count?`<a class="next" href="${listUrl(current+1,extra)}">次へ</a>`:''}</nav>`}
 function listUrl(n,extra){const u=new URL(location.href);u.searchParams.delete('rev');u.searchParams.set('page',n);Object.entries(extra).forEach(([k,v])=>u.searchParams.set(k,v));u.hash='';return u.href}
-function listing(items,extra={}){const n=Math.max(1,Math.min(Math.ceil(items.length/9)||1,Number.parseInt(params.get('page'))||1));return `<div class="article-grid" id="article-list">${items.slice((n-1)*9,n*9).map(a=>card(a)).join('')}</div>${pagination(items.length,n,extra)}`}
+let listingCount=0;
+function listing(items,extra={}){listingCount=items.length;const n=Math.max(1,Math.min(Math.ceil(items.length/9)||1,Number.parseInt(params.get('page'))||1));return `<div class="article-grid" id="article-list">${items.slice((n-1)*9,n*9).map(a=>card(a)).join('')}</div>${pagination(items.length,n,extra)}`}
 function banner(){return `<section class="guide-banner layout-center" aria-labelledby="guide-copy"><img class="guide-backdrop" src="${new URL('photos/hero-c.webp',import.meta.url).href}" decoding="async" alt="夜景を望む落ち着いたオフィス" loading="eager" fetchpriority="low"><div class="guide-veil"></div><div class="wrap guide-content"><div class="guide-message"><p class="eyebrow">FAMILY OFFICE GUIDE</p><h2 id="guide-copy"><span>最後に行き着くのは、</span><span>ファミリーオフィスという思想。</span></h2>${destinationLink('<span>ファミリーオフィスを知る</span>','guide','guide-cta')}</div></div></section>`}
 function footer(){return editorialFooter()}
 function crumbs(parts){return `<nav class="breadcrumbs wrap" aria-label="パンくず"><ol><li><a href="${path()}">Media</a></li>${parts.map(([label,url])=>`<li>${url?`<a href="${url}">${esc(label)}</a>`:`<span aria-current="page">${esc(label)}</span>`}</li>`).join('')}</ol></nav>`}
@@ -124,6 +126,7 @@ function review(){const links=[['トップページ',path()],['記事デザイ�
 function notFound(){return `${header()}<main id="main-content"><div class="basic-page">${intro('NOT FOUND','ページが見つかりませんでした。')}<a class="solid-button" href="${path()}">メディアトップへ</a></div></main>`}
 const renderers={home,archive,category,article,search,tags:tagPage,company:()=>staticPage('company'),privacy:()=>staticPage('privacy'),terms:()=>staticPage('terms'),contact,review,'not-found':notFound};
 document.querySelector('#app').innerHTML=`<a class="skip-link" href="#main-content">本文へ</a><div class="site theme-b option-b1">${(renderers[page]||notFound)()}${footer()}${page==='article'?articleActions():''}</div>`;
+applySeo({page,key,total:listingCount,categoryKeys:categories.map(c=>c.slug),categoryName:page==='category'?cat(key).name:''});
 const menu=document.querySelector('.menu-toggle'), masthead=document.querySelector('.header');
 function closeMenu(){masthead?.classList.remove('menu-open');menu?.setAttribute('aria-expanded','false');menu?.setAttribute('aria-label','メニューを開く')}
 menu?.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';masthead.classList.toggle('menu-open',open);menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'メニューを閉じる':'メニューを開く')});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});document.addEventListener('click',e=>{if(masthead&&!masthead.contains(e.target))closeMenu()});matchMedia('(max-width:767px)').addEventListener('change',closeMenu);

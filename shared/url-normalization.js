@@ -1,0 +1,2 @@
+// Static pages: canonical is declared explicitly in HTML. Keep in-page anchors functional.
+(()=>{const canonical=document.querySelector('link[rel="canonical"]');if(!canonical)return;const u=new URL(canonical.href),here=new URL(location.href);u.search='';u.hash='';canonical.href=u.href;const path=here.pathname.replace(/\/{2,}/g,'/').replace(/\/index\.html$/,'/');if(here.search||path!==here.pathname)history.replaceState(history.state,'',path+here.hash);})();
