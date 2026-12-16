@@ -1,4 +1,4 @@
-import {applySeo} from './seo.js?v=20261216-seo';
+import {applySeo,normalizedUrl} from './seo.js?v=20261216-seo';
 import {categories} from './categories.js?v=20261215';
 import {filterArticles, publicationDate, displayArticles, keywordsForArticles, titleParts} from './article-listing.js?v=20261215-refinements';
 import {initLoginNotice} from './login-notice.js?v=20261215';
@@ -41,7 +41,7 @@ function authorProposal(place){return renderAuthorCard('card-c',place,{photoUrl:
 const cat=slug=>categories.find(c=>c.slug===slug)||categories[0];
 const articleUrl=a=>path('articles/'+a.slug+'/');
 const tagUrl=t=>path('tags/',{tag:t});
-const destinations={guide:'https://bangkokailab-glitch.github.io/k2-guide01-preview/5/',service:'https://makiringgg.github.io/k2-family-office-preview/'};
+const destinations={guide:'https://bangkokailab-glitch.github.io/k2-guide01-preview/real-copy/guide01-editorial-20261125/guide01-refined-20261204.html',service:'https://makiringgg.github.io/k2-family-office-preview/'};
 const destinationLink=(label,destination,cls='')=>`<a class="${cls}" href="${esc(destinations[destination])}">${label}</a>`;
 function searchForm(value='',place='header',category='',archive=false){return `<form class="search-form search-${place}" action="${path(archive?'archive/':'search/')}" role="search">${category?`<input type="hidden" name="category" value="${esc(category)}">`:""}<label class="sr-only" for="search-${place}">記事をキーワードで検索</label><input type="search" name="q" id="search-${place}" placeholder="キーワード検索" value="${esc(value)}" maxlength="100"><button type="submit" aria-label="記事を検索する">検索</button></form>`}
 function searchTools(value='',showKeywords=true){return `<div class="search-tools">${searchForm(value,'results')}${showKeywords?`<a class="text-link keyword-index-link" href="${path('tags/')}">キーワード一覧へ</a>`:''}</div>`}
@@ -54,7 +54,7 @@ function hero(){return `<section class="hero" aria-label="K2 Family Office メ�
 function categoryNav(active=''){return `<nav class="wrap categories" aria-label="記事カテゴリー"><span class="eyebrow">CATEGORY</span>${categories.map(c=>`<a href="${path('category/'+c.slug+'/')}" ${active===c.slug?'aria-current="page"':''}>${esc(c.name)}</a>`).join('')}</nav>`}
 function card(a,variant="regular"){return `<article class="article-card"><a class="article-card-link" href="${articleUrl(a)}" aria-label="${esc(a.title)}"><div class="article-image"><img ${articlePhotoAttrs(a,imageSizes[variant]||imageSizes.regular)} alt="" loading="lazy" width="660" height="400"></div><div class="article-info">${preview&&a.comparisonOnly?'<p class="comparison-story-note">比較表示用の仮記事</p>':''}<div class="article-meta"><span>${cat(a.category).name}</span>${publicationDate(a)}</div><h3>${articleTitle(a.title)}</h3><p class="article-excerpt">${esc(a.intro)}</p></div></a></article>`}
 function pagination(total,current,extra={}){const count=Math.ceil(total/9);if(count<2)return '';return `<nav class="pagination" aria-label="記事一覧のページ送り">${current>1?`<a class="next" href="${listUrl(current-1,extra)}">前へ</a>`:''}${Array.from({length:count},(_,i)=>i+1).map(n=>n===current?`<span aria-current="page">${n}</span>`:`<a href="${listUrl(n,extra)}" aria-label="${n}ページ目">${n}</a>`).join('')}${current<count?`<a class="next" href="${listUrl(current+1,extra)}">次へ</a>`:''}</nav>`}
-function listUrl(n,extra){const u=new URL(location.href);u.searchParams.delete('rev');u.searchParams.set('page',n);Object.entries(extra).forEach(([k,v])=>u.searchParams.set(k,v));u.hash='';return u.href}
+function listUrl(n,extra){const u=new URL(location.href);u.searchParams.delete('rev');u.searchParams.set('page',n);Object.entries(extra).forEach(([k,v])=>u.searchParams.set(k,v));u.hash='';return normalizedUrl(u.href,{page,key,total:listingCount,categoryKeys:categories.map(c=>c.slug)}).href}
 let listingCount=0;
 function listing(items,extra={}){listingCount=items.length;const n=Math.max(1,Math.min(Math.ceil(items.length/9)||1,Number.parseInt(params.get('page'))||1));return `<div class="article-grid" id="article-list">${items.slice((n-1)*9,n*9).map(a=>card(a)).join('')}</div>${pagination(items.length,n,extra)}`}
 function banner(){return `<section class="guide-banner layout-center" aria-labelledby="guide-copy"><img class="guide-backdrop" src="${new URL('photos/hero-c.webp',import.meta.url).href}" decoding="async" alt="夜景を望む落ち着いたオフィス" loading="eager" fetchpriority="low"><div class="guide-veil"></div><div class="wrap guide-content"><div class="guide-message"><p class="eyebrow">FAMILY OFFICE GUIDE</p><h2 id="guide-copy"><span>最後に行き着くのは、</span><span>ファミリーオフィスという思想。</span></h2>${destinationLink('<span>ファミリーオフィスを知る</span>','guide','guide-cta')}</div></div></section>`}
