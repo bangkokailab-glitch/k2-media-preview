@@ -38,6 +38,10 @@ body[data-page="company"] .company-table{
   width:100%;
   max-width:760px;
   margin-inline:auto;
+  margin-bottom:0;
+}
+body[data-page="company"] .company-table > div:last-child{
+  padding-bottom:0;
 }
 body[data-page="contact"] :is(.contact-form,.contact-service-note,.contact-page>.sample-note,.form-state){
   width:100%;
@@ -50,4 +54,23 @@ body[data-page="contact"] .form-field>label[for]>span{
   background:transparent;
   color:inherit;
   font-weight:400;
+}
+
+/* The existing .basic-page padding supplies the entire gap before the footer. */
+body:is([data-page="privacy"],[data-page="terms"]) .legal-meta > p:last-child{
+  margin-bottom:0;
+}
+
+@media (max-width:600px){
+  /* Move each link as a unit, but allow wrapping inside it at enlarged text sizes. */
+  body[data-page="privacy"] .legal-meta a,
+  body[data-page="contact"] .contact-service-note a{
+    display:inline-block;
+    max-width:100%;
+    overflow-wrap:anywhere;
+  }
+  body[data-page="contact"] .contact-service-note{
+    word-break:keep-all;
+    overflow-wrap:anywhere;
+  }
 }

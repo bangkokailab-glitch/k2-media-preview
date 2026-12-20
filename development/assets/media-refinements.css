@@ -49,7 +49,11 @@ main .search-form input::placeholder {
   .category-hero + .categories { grid-template-columns:minmax(max-content, 1fr) 1fr; }
 }
 @media (max-width:359px) {
-  /* Reserve room for the menu when the fixed-width logo would push it off-screen. */
+  /* Leave 44px for the menu button plus the 16px gap, even on a 320px screen. */
+  :is([data-page="company"], [data-page="privacy"], [data-page="terms"], [data-page="contact"]) .header-inner {
+    gap:16px;
+  }
+  :is([data-page="home"], [data-page="company"], [data-page="privacy"], [data-page="terms"], [data-page="contact"]) .header .brand,
   :is([data-page="category"], [data-page="archive"], [data-page="tags"], [data-page="search"]) .header .brand {
     max-width:calc(100% - 60px);
   }
