@@ -41,7 +41,7 @@ function authorProposal(place){return renderAuthorCard('card-c',place,{photoUrl:
 const cat=slug=>categories.find(c=>c.slug===slug)||categories[0];
 const articleUrl=a=>path('articles/'+a.slug+'/');
 const tagUrl=t=>path('tags/',{tag:t});
-const destinations={guide:'https://bangkokailab-glitch.github.io/k2-guide01-preview/real-copy/guide01-editorial-20261125/guide01-refined-20261204.html',service:'https://makiringgg.github.io/k2-family-office-preview/'};
+const destinations={guide:'https://bangkokailab-glitch.github.io/k2-guide01-preview/real-copy/guide01-editorial-20261125/guide01-refined-20261204.html',service:'https://bangkokailab-glitch.github.io/k2-family-office-preview/v13/'};
 const destinationLink=(label,destination,cls='')=>`<a class="${cls}" href="${esc(destinations[destination])}">${label}</a>`;
 function searchForm(value='',place='header',category='',archive=false){return `<form class="search-form search-${place}" action="${path(archive?'archive/':'search/')}" role="search">${category?`<input type="hidden" name="category" value="${esc(category)}">`:""}<label class="sr-only" for="search-${place}">記事をキーワードで検索</label><input type="search" name="q" id="search-${place}" placeholder="キーワード検索" value="${esc(value)}" maxlength="100"><button type="submit" aria-label="記事を検索する">検索</button></form>`}
 function searchTools(value='',showKeywords=true){return `<div class="search-tools">${searchForm(value,'results')}${showKeywords?`<a class="text-link keyword-index-link" href="${path('tags/')}">キーワード一覧へ</a>`:''}</div>`}
