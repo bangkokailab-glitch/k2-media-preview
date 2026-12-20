@@ -1,4 +1,4 @@
-import {pageMetadata} from './page-metadata.js?v=20261216-seo';
+import {pageMetadata} from './page-metadata.js?v=pdf-approved-meta-1';
 // Preserve content-bearing query parameters; tracking/version parameters never identify a page.
 export function normalizedUrl(input,{page,key='',categoryKeys=[],total=0}={}){
  const u=new URL(input);u.hash='';u.pathname=u.pathname.replace(/\/{2,}/g,'/').replace(/\/index\.html$/,'/');
