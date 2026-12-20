@@ -1,4 +1,4 @@
-import {applySeo,normalizedUrl} from './seo.js?v=20261216-seo';
+import {applySeo,normalizedUrl} from './seo.js?v=pdf-approved-meta-1';
 import {categories} from './categories.js?v=20261215';
 import {filterArticles, publicationDate, displayArticles, keywordsForArticles, titleParts} from './article-listing.js?v=20261215-refinements';
 import {initLoginNotice} from './login-notice.js?v=20261215';
