@@ -33,11 +33,37 @@ main .search-form input::placeholder {
 .listing-area .article-title-word { display:inline-block; max-width:100%; vertical-align:top; }
 
 @media (max-width:767px) {
+  /* Keep the article keywords separate from both the search field and the index link. */
+  [data-page="article"] .discovery-keywords .tag-list {
+    margin-block:20px;
+    row-gap:10px;
+  }
+
+  /* Balance whole phrases using the same word boundaries as the archive. */
+  [data-page="home"] .newsroom-card .article-info h3 {
+    text-wrap:balance;
+    line-break:strict;
+    word-break:normal;
+  }
+  [data-page="home"] .newsroom-card .article-title-word {
+    display:inline-block;
+    max-width:100%;
+    vertical-align:top;
+  }
   .category-hero .page-heading h1 { font-size:min(32px, 4.6vw); }
   .category-hero + .categories { grid-template-columns:repeat(3, minmax(0, 1fr)); }
   .category-hero + .categories > a { grid-column:auto; padding-inline:4px; }
 }
 @media (max-width:600px) {
+  /* Aim for 13 full-width characters (220px) plus a 12px gap on either side. */
+  [data-page="home"] .newsroom-card .article-card-link {
+    --story-photo:clamp(100px, 100% - 232px, 40%);
+    grid-template-columns:var(--story-photo) minmax(0, 1fr);
+    column-gap:12px;
+  }
+  [data-page="home"] .newsroom-card:nth-child(even) .article-card-link {
+    grid-template-columns:minmax(0, 1fr) var(--story-photo);
+  }
   .category-hero { gap:18px; padding-block:6px 0; }
   .category-hero .page-heading h1 { font-size:min(32px, 9vw); }
   [data-page="category"] .listing-area { padding-top:16px; }
@@ -49,6 +75,15 @@ main .search-form input::placeholder {
   .category-hero + .categories { grid-template-columns:minmax(max-content, 1fr) 1fr; }
 }
 @media (max-width:359px) {
+  /* Give the category name its own row below the English label and link. */
+  [data-page="home"] .newsroom-group:not(.newsroom-latest) .newsroom-heading {
+    display:grid;
+    grid-template-columns:minmax(0, 1fr) auto;
+    row-gap:0;
+  }
+  [data-page="home"] .newsroom-group:not(.newsroom-latest) .newsroom-heading > div { display:contents; }
+  [data-page="home"] .newsroom-group:not(.newsroom-latest) .newsroom-heading h2 { grid-area:2 / 1 / 3 / -1; }
+  [data-page="home"] .newsroom-group:not(.newsroom-latest) .newsroom-heading .eyebrow { margin-bottom:0; }
   /* Leave 44px for the menu button plus the 16px gap, even on a 320px screen. */
   :is([data-page="company"], [data-page="privacy"], [data-page="terms"], [data-page="contact"]) .header-inner {
     gap:16px;
