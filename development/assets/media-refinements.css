@@ -1,15 +1,58 @@
-/* New keyword links use the approved Media typography and palette. */
-.search-tools { display:flex; align-items:center; gap:32px; margin-bottom:44px; }
-.search-page .search-tools .search-results { flex:1 1 auto; min-width:0; max-width:650px; margin:0; }
-.search-tools .keyword-index-link { flex:0 0 auto; white-space:nowrap; color:inherit; }
-.article-title-word { display:inline; }
+/* Keep the shared .wrap and .article-grid used by the archive. */
+.category-hero { padding-block:16px 20px; }
+.category-hero > img { height:auto; }
+.category-hero + .categories { min-height:72px; }
+[data-page="category"] .listing-area { padding-top:24px; }
+[data-page="category"] .listing-area .search-results { margin-bottom:32px; }
+
+/* Use the Media palette for the input, its hint and the keyword controls. */
+main .search-form, .search-tools .keyword-index-link, .tag-list a { border-color:var(--gold); }
+main .search-form input, .tag-list a, .search-tools .keyword-index-link { color:var(--ink); }
+main .search-form input::placeholder {
+  color:var(--ink);
+  color:color-mix(in srgb, var(--muted) 60%, var(--ink));
+  opacity:1;
+}
+.tag-list a:is(:hover, :focus-visible, [aria-current]) {
+  color:var(--paper);
+  background:var(--ink);
+  border-color:var(--ink);
+}
+.search-tools { display:flex; flex-wrap:wrap; gap:12px 32px; margin-bottom:44px; }
+.search-page .search-tools .search-results { flex:1 1 150px; min-width:0; max-width:650px; margin:0; }
+.search-tools .keyword-index-link {
+  display:inline-flex;
+  align-items:center;
+  white-space:nowrap;
+  padding:0;
+  min-height:44px;
+}
+
+/* Let the browser fill each line, keeping Japanese terms intact. */
+.listing-area .article-info h3 { line-break:strict; word-break:normal; }
+.listing-area .article-title-word { display:inline-block; max-width:100%; vertical-align:top; }
+
+@media (max-width:767px) {
+  .category-hero .page-heading h1 { font-size:min(32px, 4.6vw); }
+  .category-hero + .categories { grid-template-columns:repeat(3, minmax(0, 1fr)); }
+  .category-hero + .categories > a { grid-column:auto; padding-inline:4px; }
+}
 @media (max-width:600px) {
-  .search-tools { gap:16px; margin-bottom:32px; }
-  .search-page .search-tools .search-results button { padding-inline:8px; }
-  .search-tools .keyword-index-link { font-size:14px; padding-bottom:5px; }
+  .category-hero { gap:18px; padding-block:6px 0; }
+  .category-hero .page-heading h1 { font-size:min(32px, 9vw); }
+  [data-page="category"] .listing-area { padding-top:16px; }
+  [data-page="category"] .listing-area .search-results { margin-bottom:24px; }
+  .search-tools { column-gap:12px; margin-bottom:32px; }
+  .search-page .search-tools .search-results button { padding-inline:6px; }
+}
+@media (max-width:499px) {
+  .category-hero + .categories { grid-template-columns:minmax(max-content, 1fr) 1fr; }
 }
 @media (max-width:359px) {
-  .search-tools { flex-wrap:wrap; gap:12px; }
-  .search-page .search-tools .search-results { flex-basis:100%; }
-  .search-tools .keyword-index-link { margin-left:auto; }
+  /* Reserve room for the menu when the fixed-width logo would push it off-screen. */
+  :is([data-page="category"], [data-page="archive"], [data-page="tags"], [data-page="search"]) .header .brand {
+    max-width:calc(100% - 60px);
+  }
+  .search-tools { column-gap:8px; }
+  .search-page .search-tools .search-results button { padding-inline:3px; }
 }

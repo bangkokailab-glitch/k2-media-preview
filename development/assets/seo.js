@@ -1,13 +1,13 @@
 import {pageMetadata} from './page-metadata.js?v=pdf-approved-meta-1';
 // Preserve content-bearing query parameters; tracking/version parameters never identify a page.
-export function normalizedUrl(input,{page,key='',categoryKeys=[],total=0}={}){
+export function normalizedUrl(input,{page,key='',categoryKeys=[],keywords=null,total=0}={}){
  const u=new URL(input);u.hash='';u.pathname=u.pathname.replace(/\/{2,}/g,'/').replace(/\/index\.html$/,'/');
  if(!u.pathname.endsWith('/')&&!/\.[^/]+$/.test(u.pathname))u.pathname+='/';
  const source=new URLSearchParams(u.search),q=(source.get('q')||'').trim().slice(0,100),tag=(source.get('tag')||'').trim().slice(0,100);
  u.search='';
  if(['search','archive'].includes(page)&&q)u.searchParams.set('q',q);
  if(page==='archive'&&categoryKeys.includes(source.get('category')))u.searchParams.set('category',source.get('category'));
- if(page==='tags'&&tag)u.searchParams.set('tag',tag);
+ if(page==='tags'&&tag&&(!keywords||keywords.includes(tag)))u.searchParams.set('tag',tag);
  const n=Math.max(1,Math.min(Math.ceil(total/9)||1,parseInt(source.get('page'))||1));
  if(['archive','category','search','tags'].includes(page)&&n>1)u.searchParams.set('page',n);
  return u;

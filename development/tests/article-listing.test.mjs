@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {articles} from '../assets/articles.js';
-import {displayArticles,keywordsForArticles,publicationDate,titleParts,filterArticles} from '../assets/article-listing.js';
+import {displayArticles,keywordsForArticles,publicationDate,titleParts,titlePhrases,filterArticles} from '../assets/article-listing.js';
 
 test('production keywords and counts use only visible articles',()=>{
  const source=[
@@ -32,4 +32,30 @@ test('title wrapping preserves every original character',()=>{
  const phrase=titleParts('ファミリーオフィスの人生設計');
  assert.ok(phrase.some(p=>p.text==='ファミリーオフィス'&&p.keep));
  assert.ok(phrase.some(p=>p.text==='人生設計'&&p.keep));
+});
+
+test('empty or hidden keywords cannot add a link or a search result',()=>{
+ const source=[
+  {title:'A',tags:[' 教育 ','教育',null,'','比較表示用 ']},
+  {title:'B'},
+  {title:'C',status:'draft',tags:['下書き限定']},
+  {title:'D',comparisonOnly:true,tags:['比較限定']}
+ ];
+ const visible=displayArticles(source);
+ assert.deepEqual(keywordsForArticles(source),['教育']);
+ assert.deepEqual(visible.map(a=>a.tags),[['教育'],[]]);
+ assert.equal(filterArticles(visible,{q:'比較表示用'}).length,0);
+ assert.deepEqual(keywordsForArticles(source.slice(1)),[]);
+ assert.ok(keywordsForArticles(source,{preview:true}).includes('比較表示用'));
+});
+
+test('line breaks keep Japanese words and closing punctuation together',()=>{
+ for (const a of articles) {
+  const parts=titlePhrases(a.title);
+  assert.equal(parts.map(p=>p.text).join(''),a.title);
+  assert.ok(!parts.some(p=>/^[、。・]/u.test(p.text)));
+ }
+ const phrases=titlePhrases('経営者が、家族で揃えたい視点').map(p=>p.text);
+ assert.ok(phrases.includes('経営者が、'));
+ assert.ok(phrases.includes('揃えたい'));
 });
