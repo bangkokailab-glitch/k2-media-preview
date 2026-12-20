@@ -3,11 +3,15 @@ export function filterArticles(items,{q='',category=''}={},searchText=a=>[a.titl
  const terms=q.normalize('NFKC').toLocaleLowerCase('ja').split(/\s+/).filter(Boolean);
  return items.filter(a=>(!category||a.category===category)&&terms.every(t=>searchText(a).join(' ').normalize('NFKC').toLocaleLowerCase('ja').includes(t)));
 }
-export function publicationDate(article) {
- const value=article.publishedAt;
+export function publicationDate(article,{preview=false,detail=false}={}) {
+ // Only the test site can show the date that a sample first appeared.
+ const sample=preview&&!article.publishedAt;
+ const value=sample?article.previewPublishedAt:article.publishedAt;
  if (!value) return '';
  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)||!Number.isFinite(Date.parse(value+'T00:00:00Z'))||new Date(value+'T00:00:00Z').toISOString().slice(0,10)!==value) return '';
- return `<time class="date" datetime="${value}">${value.replaceAll('-','.')}</time>`;
+ const label=sample?'テスト掲載日':'公開日';
+ const time=`<time class="date" datetime="${value}"${sample?' title="テスト掲載日"':''}>${value.replaceAll('-','.')}</time>`;
+ return detail?`<p class="entry-date">${label} ${time}</p>`:time;
 }
 
 // Both listing counts and keyword lists use the same visible article collection.

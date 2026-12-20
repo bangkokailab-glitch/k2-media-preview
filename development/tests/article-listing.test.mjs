@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {articles} from '../assets/articles.js';
+import {renderEditorialContent} from '../assets/editorial-components.js';
+import {categories} from '../assets/categories.js';
 import {displayArticles,keywordsForArticles,publicationDate,titleParts,titlePhrases,filterArticles} from '../assets/article-listing.js';
 
 test('production keywords and counts use only visible articles',()=>{
@@ -58,4 +60,32 @@ test('line breaks keep Japanese words and closing punctuation together',()=>{
  const phrases=titlePhrases('経営者が、家族で揃えたい視点').map(p=>p.text);
  assert.ok(phrases.includes('経営者が、'));
  assert.ok(phrases.includes('揃えたい'));
+});
+
+test('test publication dates are isolated from the public feed',()=>{
+ const args={preview:true,detail:true};
+ for(const article of articles){
+  if(article.publishedAt)continue;
+  assert.match(article.previewPublishedAt,/^\d{4}-\d{2}-\d{2}$/);
+  assert.equal(publicationDate(article),'');
+  assert.equal(publicationDate(article,{detail:true}),'');
+  assert.ok(publicationDate(article,args).includes('テスト掲載日'));
+  assert.ok(publicationDate(article,{preview:true}).includes('datetime="'+article.previewPublishedAt+'"'));
+ }
+ const draft={previewPublishedAt:'2026-10-23',publishedAt:'2026-12-14'};
+ assert.equal(publicationDate(draft,args),'<p class="entry-date">公開日 <time class="date" datetime="2026-12-14">2026.12.14</time></p>');
+ assert.equal(publicationDate(draft,{detail:true}),publicationDate(draft,args));
+ assert.equal(publicationDate({previewPublishedAt:'2026-02-29'},args),'');
+ assert.equal(publicationDate({previewPublishedAt:'2026-10-23',publishedAt:'invalid'},args),'');
+});
+
+test('editorial headers use the same category and date rules as ordinary articles',()=>{
+ const article=articles.find(a=>a.layout==='editorial');
+ const category=categories.find(c=>c.slug===article.category);
+ const preview=renderEditorialContent(article,{category,preview:true});
+ assert.ok(preview.includes(category.en.toUpperCase()+' / '+category.name));
+ assert.ok(preview.includes(publicationDate(article,{preview:true,detail:true})));
+ assert.ok(!renderEditorialContent(article,{category}).includes('テスト掲載日'));
+ const published=renderEditorialContent({...article,publishedAt:'2026-12-14'},{category});
+ assert.match(published,/公開日 <time class="date" datetime="2026-12-14">2026\.12\.14/);
 });

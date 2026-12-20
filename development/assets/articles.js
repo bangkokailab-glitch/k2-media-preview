@@ -1,7 +1,8 @@
-// Layout preview sample content. No invented publication dates.
+// First test deployment dates in Japan. Only publishedAt is a real publication date.
 export const articles = [
   {
     "slug": "business-owner-next-stage",
+    "previewPublishedAt": "2026-10-23",
     "title": "事業家から投資家・資本家へ移るタイミング",
     "category": "business",
     "image": "article-architecture.png",
@@ -47,6 +48,7 @@ export const articles = [
   },
   {
     "slug": "why-hold-assets-overseas",
+    "previewPublishedAt": "2026-10-23",
     "title": "日本の経営者が海外に資産を持つ意味",
     "category": "global",
     "image": "article-city.png",
@@ -92,6 +94,7 @@ export const articles = [
   },
   {
     "slug": "company-money-and-personal-plan",
+    "previewPublishedAt": "2026-10-23",
     "title": "会社で稼いだお金をいつ自社以外へ移すべきか",
     "category": "business",
     "image": "notebook.png",
@@ -137,6 +140,7 @@ export const articles = [
   },
   {
     "slug": "business-owner-own-shares",
+    "previewPublishedAt": "2026-10-23",
     "title": "経営者の資産はなぜ自社株に集中するのか",
     "category": "assets",
     "image": "office.png",
@@ -241,6 +245,7 @@ export const articles = [
   },
   {
     "slug": "overseas-education-family-assets",
+    "previewPublishedAt": "2026-10-23",
     "title": "子どもの海外教育と資産形成を一緒に考える",
     "category": "family-legacy",
     "image": "campus.png",
@@ -287,6 +292,7 @@ export const articles = [
   },
   {
     "slug": "family-office-in-your-forties",
+    "previewPublishedAt": "2026-10-23",
     "title": "40代経営者にファミリーオフィスは必要か",
     "category": "family-office",
     "image": "article-life.png",
@@ -332,6 +338,7 @@ export const articles = [
   },
   {
     "slug": "first-step-asset-overview",
+    "previewPublishedAt": "2026-10-23",
     "title": "資産の全体像を整理するために、最初に考えたいこと",
     "category": "assets",
     "image": "library.png",
@@ -377,6 +384,7 @@ export const articles = [
   },
   {
     "slug": "choose-where-to-work-and-live",
+    "previewPublishedAt": "2026-10-23",
     "title": "働く場所と暮らす場所を、自分の意思で選ぶ",
     "category": "column",
     "image": "article-city.png",
@@ -422,6 +430,7 @@ export const articles = [
   },
   {
     "slug": "business-and-family-future",
+    "previewPublishedAt": "2026-10-23",
     "title": "事業と家族の未来を、ひとつの視点で考える",
     "category": "family-office",
     "image": "office.png",
@@ -467,6 +476,7 @@ export const articles = [
   },
   {
     "slug": "three-life-planning-moments",
+    "previewPublishedAt": "2026-10-23",
     "title": "経営者が人生設計を見直す三つの節目",
     "category": "family-office",
     "image": "article-life.png",
@@ -512,6 +522,7 @@ export const articles = [
   },
   {
     "slug": "purpose-before-growing-assets",
+    "previewPublishedAt": "2026-10-23",
     "title": "資産を増やす前に、お金を使う目的を整理する",
     "category": "assets",
     "image": "notebook.png",
@@ -557,6 +568,7 @@ export const articles = [
   },
   {
     "slug": "family-conversations-about-succession",
+    "previewPublishedAt": "2026-10-23",
     "title": "事業承継を考えるとき、家族と何を話すか",
     "category": "family-legacy",
     "image": "article-architecture.png",
@@ -602,6 +614,7 @@ export const articles = [
   },
   {
     "slug": "family-views-before-moving-abroad",
+    "previewPublishedAt": "2026-10-23",
     "title": "海外移住を考える前に、家族で揃えたい視点",
     "category": "global",
     "image": "campus.png",
@@ -647,6 +660,7 @@ export const articles = [
   },
   {
     "slug": "time-to-pause-for-business-owners",
+    "previewPublishedAt": "2026-10-23",
     "title": "忙しい経営者が、立ち止まって考える時間をつくる",
     "category": "column",
     "image": "library.png",
@@ -692,6 +706,7 @@ export const articles = [
   },
   {
     "slug": "turn-advice-into-your-decision",
+    "previewPublishedAt": "2026-10-23",
     "title": "専門家の助言を、自分の判断につなげるには",
     "category": "column",
     "image": "notebook.png",
@@ -737,6 +752,7 @@ export const articles = [
   },
   {
     "slug": "beyond-an-asset-list",
+    "previewPublishedAt": "2026-10-23",
     "title": "資産の一覧表だけでは見えない、これからの選択",
     "category": "assets",
     "image": "office.png",
@@ -782,6 +798,7 @@ export const articles = [
   },
   {
     "slug": "work-style-and-company-future",
+    "previewPublishedAt": "2026-10-23",
     "title": "経営者の働き方と、会社の未来を一緒に描く",
     "category": "business",
     "image": "article-architecture.png",
@@ -827,6 +844,7 @@ export const articles = [
   },
   {
     "slug": "overseas-base-from-daily-life",
+    "previewPublishedAt": "2026-10-23",
     "title": "海外の拠点を持つという選択を、日常から考える",
     "category": "global",
     "image": "article-city.png",
@@ -872,6 +890,7 @@ export const articles = [
   },
   {
     "slug": "comparison-family-office-start",
+    "previewPublishedAt": "2026-10-27",
     "title": "ファミリーオフィスを考える前に、整理しておきたいこと",
     "category": "family-office",
     "image": "library.png",
@@ -897,6 +916,7 @@ export const articles = [
   },
   {
     "slug": "comparison-time-for-next-decade",
+    "previewPublishedAt": "2026-10-27",
     "title": "これからの10年に、残したい時間は何か",
     "category": "column",
     "image": "article-life.webp",

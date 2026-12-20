@@ -1,3 +1,4 @@
+import {publicationDate} from './article-listing.js?v=dates-1';
 // Reusable editorial blocks. All article copy and attribute values are escaped.
 const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, character => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -55,7 +56,7 @@ function renderContents(sections) {
   return `<nav class="editorial-toc" aria-labelledby="article-toc-title"><h2 id="article-toc-title">目次</h2><ol>${items}</ol></nav>`;
 }
 // The banner HTML slot is a trusted local template, never article-body user input.
-export function renderEditorialContent(article, { logoUrl, cover, guideBannerHTML = '' } = {}) {
+export function renderEditorialContent(article, { category, preview=false, logoUrl, cover, guideBannerHTML = '' } = {}) {
   const sectionData = normalizedSections(article);
   const points = asList(article.points);
   const keypoints = points.length ? `<section class="article-keypoints" aria-label="この記事のポイント"><div class="keypoints-brand"><p lang="en">KEY POINT</p>${brandImage(logoUrl)}</div><ol class="keypoints-list">${points.map(point => `<li>${escapeHTML(point)}</li>`).join('')}</ol></section>` : '';
@@ -65,7 +66,7 @@ export function renderEditorialContent(article, { logoUrl, cover, guideBannerHTM
   }).join('');
   const opening = asList(article.openingBlocks).map(block => renderBlock(block, logoUrl)).join('');
   const contents = article.template === 'editorial-v2' ? renderContents(sectionData) : '';
-  return `<header class="editorial-heading"><p class="eyebrow">ASSETS / 資産運用</p><h1>${escapeHTML(article.title)}</h1></header>${renderCover(cover)}<div class="article-prose editorial-prose"><div class="editorial-introduction">${paragraphs(article.introParagraphs, 'editorial-intro')}</div>${opening}${guideBannerHTML}${contents}${sections}${article.summary ? '' : keypoints}</div>`;
+  return `<header class="editorial-heading">${category?`<p class="eyebrow">${escapeHTML(category.en.toUpperCase())} / ${escapeHTML(category.name)}</p>`:''}<h1>${escapeHTML(article.title)}</h1>${publicationDate(article,{preview,detail:true})}</header>${renderCover(cover)}<div class="article-prose editorial-prose"><div class="editorial-introduction">${paragraphs(article.introParagraphs, 'editorial-intro')}</div>${opening}${guideBannerHTML}${contents}${sections}${article.summary ? '' : keypoints}</div>`;
 }
 
 // Search indexes each reusable body block, including opening and summary content.
