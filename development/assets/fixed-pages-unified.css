@@ -1,0 +1,53 @@
+/* Shared presentation for the company, privacy, terms and general-contact pages.
+   The 1000px content frame, title typography and responsive spacing come from
+   the approved pages.css and content-width-1000.css rules. */
+body:is([data-page="company"],[data-page="privacy"],[data-page="terms"],[data-page="contact"]){
+  --fixed-page-paper:#f8f6f1;
+  --fixed-page-ink:#382a20;
+  background-color:var(--fixed-page-paper);
+}
+body:is([data-page="company"],[data-page="privacy"],[data-page="terms"],[data-page="contact"]) .site{
+  background-color:var(--fixed-page-paper);
+  color:var(--fixed-page-ink);
+}
+body:is([data-page="company"],[data-page="privacy"],[data-page="terms"],[data-page="contact"]) .basic-page{
+  color:var(--fixed-page-ink);
+}
+body:is([data-page="company"],[data-page="privacy"],[data-page="terms"],[data-page="contact"]) .basic-page .page-lead{
+  width:100%;
+  max-width:none;
+}
+body:is([data-page="company"],[data-page="privacy"],[data-page="terms"],[data-page="contact"]) .basic-page :is(.page-lead,.basic-section p,.basic-section li,.legal-meta p,.company-table dd,.contact-service-note){
+  color:inherit;
+}
+body:is([data-page="company"],[data-page="privacy"],[data-page="terms"]) .basic-page .legal-meta>p{
+  font:inherit;
+  line-height:2;
+}
+body:is([data-page="company"],[data-page="privacy"],[data-page="terms"]) .basic-page .legal-meta a{
+  font:inherit;
+  color:inherit;
+}
+body:is([data-page="company"],[data-page="privacy"],[data-page="terms"]) :is(.legal-meta a,.company-table a),
+body[data-page="contact"] .contact-service-note a{
+  text-decoration:underline;
+  text-underline-offset:.2em;
+  text-decoration-thickness:1px;
+}
+body[data-page="company"] .company-table{
+  width:100%;
+  max-width:760px;
+  margin-inline:auto;
+}
+body[data-page="contact"] :is(.contact-form,.contact-service-note,.contact-page>.sample-note,.form-state){
+  width:100%;
+  max-width:720px;
+  margin-inline:auto;
+}
+body[data-page="contact"] .form-field>label[for]>span{
+  border:0;
+  padding:0;
+  background:transparent;
+  color:inherit;
+  font-weight:400;
+}
