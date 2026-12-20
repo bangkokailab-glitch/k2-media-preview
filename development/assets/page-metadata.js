@@ -1,6 +1,6 @@
 export const pageMetadata = {
   "home": {
-    "title": "経営者の資産管理・人生設計・海外戦略｜K2 Family Office",
+    "title": "経営者の人生・資産・家族を考えるメディア｜K2 Family Office",
     "description": "経営も、資産も、家族も。その先の人生を考えるK2 Family Officeのメディア。ファミリーオフィス、資産運用、経営、海外生活などの記事を通じて、自分と家族の未来を選ぶ視点をお届けします。"
   },
   "archive": {
