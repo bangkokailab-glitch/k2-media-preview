@@ -121,7 +121,42 @@
 @media (min-width:901px) {
   .profile-footer-pc-break { display:initial; }
 }
-</style></head>
+</style>
+<style id="profile-mobile-reading">
+/* Mobile reading styles, scoped to the profile. */
+.profile-phone-break,
+.profile-small-break,
+.profile-wide-phone-break { display:none; }
+@media (max-width:620px) {
+  .profile-phone-break { display:initial; }
+  #profile-content .profile-prose p,
+  #family-office-guide .k2-footer-user-paragraphs {
+    font-size:16px;
+    font-weight:400;
+    line-height:1.8;
+    letter-spacing:.005em;
+    -webkit-text-stroke:0;
+  }
+  #profile-content .profile-prose p:not(:last-child) { margin-bottom:16px; }
+  #profile-content .profile-prose p strong { font-size:inherit; font-weight:700; }
+  #profile-content .profile-story { margin-bottom:16px; }
+  #family-office-guide .k2-footer-user-paragraphs {
+    width:calc(100% + 16px);
+    margin-inline:-8px;
+  }
+  #family-office-guide .k2-footer-user-paragraphs > p + p { margin-top:16px; }
+}
+@media (min-width:375px) and (max-width:620px) {
+  .profile-wide-phone-break { display:initial; }
+}
+@media (max-width:380px) {
+  #family-office-guide .k2-footer-user-paragraphs { letter-spacing:-.01em; }
+}
+@media (max-width:374px) {
+  .profile-small-break { display:initial; }
+}
+</style>
+</head>
 <body data-page="profile">
 <a class="profile-skip" href="#profile-content">本文へ移動</a>
 <div class="site theme-b option-b1">
@@ -155,7 +190,7 @@
 <div class="profile-story"><figure class="profile-photo"><img src="assets/tea-selected-b-20261209.jpg" alt="茶室で茶を点てる人物の後ろ姿のイメージ" width="1448" height="1086" loading="lazy" decoding="async"></figure><div class="profile-story-copy"><p data-source-line="23">茶道では、歩幅、姿勢、手の運び、道具の扱い方に至るまで、一つひとつの動作に意味があります。茶器や茶室を大切に扱い、相手との距離や空間の使い方を考えながら、決められた作法の中で自然に振る舞うことが求められます。</p>
 <p data-source-line="24">静かに見える茶室の中でも、動きが止まっているわけではありません。次の動作へと絶え間なくつながる、静かで無駄のない動きがあります。そこには、速さや力強さとは異なる美しさと奥深さがあります。</p></div></div>
 <p data-source-line="25">武道の動と茶道の静。攻めと守り、緊張と緩和、陰と陽。相反するように見えるものも、<strong>互いに関係しながら一つの調和をつくっています。</strong></p>
-<p data-source-line="26">自然の移り変わり、人と人との関係、社会の動き、そして人生そのものにも、こうした考え方は通じています。長年にわたって師から学び続けているのは、技術や作法だけではなく、その背景にある物事の捉え方です。</p></div></section><section class="profile-chapter" id="experience" aria-labelledby="experience-heading"><div class="chapter-band chapter-band--experience"><div class="profile-align chapter-title"><span class="profile-heading-icon" aria-hidden="true"></span><p class="chapter-english" lang="en" aria-hidden="true">Experience</p><h2 data-source-line="27" id="experience-heading">興味を持ったことは、自分で経験する</h2></div></div><div class="profile-align profile-prose"><p data-source-line="28">仕事や学びだけでなく、自分が興味を持ったことを実際に経験することも大切にしています。</p>
+<p data-source-line="26">自然の移り変わり、人と人との関係、社会の動き、そして人生そのものにも、こうした考え方は通じています。長年にわたって師から学び続けているのは、技術や作法だけではなく、その背景にある物事の捉え方です。</p></div></section><section class="profile-chapter" id="experience" aria-labelledby="experience-heading"><div class="chapter-band chapter-band--experience"><div class="profile-align chapter-title"><span class="profile-heading-icon" aria-hidden="true"></span><p class="chapter-english" lang="en" aria-hidden="true">Experience</p><h2 data-source-line="27" id="experience-heading">興味を持ったことは、<br class="profile-phone-break">自分で経験する</h2></div></div><div class="profile-align profile-prose"><p data-source-line="28">仕事や学びだけでなく、自分が興味を持ったことを実際に経験することも大切にしています。</p>
 <p data-source-line="29">自動車では、初代テスラ・ロードスターのSignatureモデルを所有しています。日本国内では12台のみという希少なモデルです。現在では世界的な自動車メーカーとなったテスラですが、その初期の電気自動車には、従来の常識を変えようとする技術や発想が詰まっています。</p>
 <p data-source-line="30">海も長年の関心の一つです。小型船舶操縦士免許を取得し、リビエラ逗子マリーナを拠点にクルージングを楽しんでいます。また、世界各地の海でダイビングを続けています。</p>
 <p data-source-line="31">地球の表面の約70％は海に覆われています。私たちが陸上で見ている世界は、地球のごく一部にすぎません。海の中には陸上とはまったく異なる世界が広がり、海の表情も、そこに生きる生物も、地域によって大きく異なります。世界各地の海に潜り、そうした違いを自分の目で見ることは、未知の世界を体感する貴重な機会になっています。</p>
@@ -169,7 +204,7 @@
   <div class="k2-footer-inner">
     <p class="k2-footer-kicker" lang="en">NEXT / FAMILY OFFICE GUIDE <span class="k2-footer-number">01</span></p>
     <h2 class="k2-footer-title" id="guide-copy">事業、資産、家族のことを、<br>一つの方針で考える</h2>
-    <div class="k2-footer-description k2-footer-user-paragraphs"><p>事業が成長すると、資産の使い方、子どもの教育、次世代への承継など、<br class="profile-footer-pc-break">別々に見える判断が関わり合います。</p><p>何を選ぶかを決める前に、<br class="profile-footer-mobile-break profile-footer-pc-break">本人と家族がどのような人生を望むのかを考えることが大切です。</p><p>次のガイドでは、会社売却、子どもの海外教育、事業承継の三つの場面から、<br class="profile-footer-pc-break">ファミリーオフィスの役割をお伝えします。</p></div><a class="k2-footer-button" href="https://bangkokailab-glitch.github.io/k2-guide01-preview/real-copy/guide01-editorial-20261125/guide01-refined-20261204.html">ガイド1を読む</a>
+    <div class="k2-footer-description k2-footer-user-paragraphs"><p>事業が成長すると、資産の使い方、<br class="profile-phone-break">子どもの教育、次世代への承継など、<br class="profile-footer-pc-break"><br class="profile-phone-break">別々に見える判断が関わり合います。</p><p>何を選ぶかを決める前に、<br class="profile-footer-mobile-break profile-footer-pc-break">本人と家族がどのような人生を<br class="profile-phone-break">望むのかを考えることが大切です。</p><p>次のガイドでは、会社売却、<br class="profile-phone-break">子どもの海外教育、事業承継の<br class="profile-small-break">三つの場面から、<br class="profile-footer-pc-break"><br class="profile-wide-phone-break">ファミリーオフィスの<br class="profile-small-break">役割をお伝えします。</p></div><a class="k2-footer-button" href="https://bangkokailab-glitch.github.io/k2-guide01-preview/real-copy/guide01-editorial-20261125/guide01-refined-20261204.html">ガイド1を読む</a>
   </div>
 </section>
 </main>
