@@ -126,5 +126,9 @@ main .search-form input::placeholder {
     max-width:calc(100% - 60px);
   }
   .search-tools { column-gap:8px; }
+  /* The empty field needs the space otherwise reserved for the native clear icon. */
+  .search-tools input[type="search"]:placeholder-shown::-webkit-search-cancel-button {
+    display:none;
+  }
   .search-page .search-tools .search-results button { padding-inline:3px; }
 }
