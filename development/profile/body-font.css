@@ -11,8 +11,7 @@
 #profile-content .profile-prose :is(p,li,dt,dd,td,th,caption,figcaption,small),
 .header .nav > .nav-item,
 .header .nav > .nav-item :is(.nav-en,.nav-ja),
-.site-footer .footer-major > .nav-item,
-.site-footer .footer-major > .nav-item :is(.nav-en,.nav-ja),
+.site-footer .footer-major > .nav-item .nav-ja,
 .site-footer .footer-bottom nav a,
 .profile-skip {
   font-family:var(--ikeda-body-font);
