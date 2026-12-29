@@ -32,10 +32,19 @@
     };
     measure();
     if (document.fonts) document.fonts.ready.then(measure);
+    // Do not resize the observed block in the same layout pass on rotation.
+    let frame = 0;
+    const requestMeasure = () => {
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        measure();
+      });
+    };
     const observer = new ResizeObserver(() => {
-      if (inner.getBoundingClientRect().width !== previousWidth) measure();
+      if (inner.getBoundingClientRect().width !== previousWidth) requestMeasure();
     });
     observer.observe(inner);
-    window.addEventListener('resize', measure, {passive:true});
+    window.addEventListener('resize', requestMeasure, {passive:true});
   }
 })();
